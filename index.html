@@ -4,9 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tri+Rugby">
-<title>Tri + Rugby — 16 Week Plan</title>
+<meta name="apple-mobile-web-app-title" content="BQ Plan">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Marathon Plan — Boston Qualifier 2027</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -114,45 +119,138 @@
   .lib-item a.ex { font-size: 12px; font-weight: 700; color: #f472b6; text-decoration: none; }
   .lib-item .term { font-size: 12px; font-weight: 700; color: #f8fafc; }
   .lib-cue { font-size: 11px; color: #94a3b8; line-height: 1.5; margin-top: 2px; }
+
+  /* ── Added for the marathon plan. Everything above is the Tri + Rugby plan's stylesheet, unchanged. ── */
+  .week-nav { top: var(--header-h, 92px); }
+  .week-centre { text-align: center; cursor: pointer; flex: 1; padding: 0 6px; }
+  .week-sum { font-size: 10px; color: #64748b; margin-top: 3px; line-height: 1.4; }
+  .block-tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .block-tab {
+    flex: 1; background: none; border: 1px solid #334155; border-radius: 6px;
+    color: #94a3b8; font-size: 9px; font-weight: 700; letter-spacing: 1px; padding: 5px 2px; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .block-tab.active { color: #0f172a; background: var(--phase-color); border-color: var(--phase-color); }
+  .week-dot.today { box-shadow: 0 0 0 2px #f8fafc; }
+  .week-dot.race:not(.active) { background: #4c1d95; color: #ddd6fe; }
+  .day-date { font-weight: 400; color: #94a3b8; margin-left: 6px; }
+  .day-card.today { border-color: var(--phase-color); }
+  .day-tag-race { background: rgba(167,139,250,0.15); color: #c4b5fd; }
+  .day-tag-gate { background: rgba(250,204,21,0.12); color: #facc15; }
+  .banner {
+    margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; border: 1px dashed #facc15;
+    background: rgba(250,204,21,0.06); font-size: 11px; color: #cbd5e1; line-height: 1.5;
+  }
+  .banner strong { color: #facc15; }
+  .notes-body .gate { color: #facc15; }
+  .notes-body .race { color: #c4b5fd; }
+  .notes-body .heat { color: #fb923c; }
+  .notes-body .swim { color: #38bdf8; }
+  .card-sub { font-size: 11px; color: #64748b; margin: 10px 0 4px; line-height: 1.5; }
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; }
+  .set-row label { font-size: 11px; color: #cbd5e1; flex: 1; line-height: 1.4; }
+  .set-row label small { display: block; color: #64748b; font-size: 10px; }
+  .set-row select, .set-row input {
+    background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-radius: 6px;
+    padding: 6px 8px; font-size: 16px; font-family: inherit; max-width: 56%;
+  }
+  .set-row input { width: 104px; text-align: center; }
+  .set-row input.bad { border-color: #ef4444; }
+  .set-btn {
+    background: none; border: 1px solid #334155; border-radius: 6px; color: #e2e8f0;
+    padding: 6px 10px; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  .set-btn:active { background: #334155; }
+  .rule { font-size: 11px; color: #94a3b8; line-height: 1.55; margin: 6px 0 14px; }
+  .rule em { color: #cbd5e1; font-style: normal; font-weight: 600; }
+  .rule .gate { color: #facc15; }
+  .rule .warn { color: #fb923c; }
+  .rule .phase-c { color: var(--phase-color); }
+  .banner em { color: #f8fafc; font-style: normal; font-weight: 600; }
+  .rule strong { color: #f8fafc; }
+  .rule .now { color: #facc15; }
+  .rule table, .pace-table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  .rule td, .rule th, .pace-table td, .pace-table th {
+    text-align: left; padding: 5px 8px 5px 0; vertical-align: top; border-top: 1px solid #334155; font-size: 11px; line-height: 1.4;
+  }
+  .rule th, .pace-table th { color: #64748b; font-weight: 700; font-size: 10px; letter-spacing: 1px; border-top: none; }
+  .pace-table td { color: #94a3b8; }
+  .pace-table td.used { color: #f8fafc; font-weight: 700; }
+  .pace-table td.num, .pace-table th.num { text-align: right; padding-right: 0; padding-left: 8px; white-space: nowrap; }
+  .heat-out { font-size: 12px; color: #f8fafc; line-height: 1.6; margin-top: 8px; }
+  .footer { margin: 0 12px 16px; font-size: 11px; color: #64748b; line-height: 1.6; text-align: center; }
+  .footer a { color: #94a3b8; }
 </style>
 </head>
 <body>
 <div class="header" id="header">
-  <div class="header-tag">OLYMPIC TRI + RUGBY</div>
-  <div class="header-title">16-Week Training Plan</div>
-  <div class="header-sub">Thu social rugby · Mon key run · Tue bike · Fri long run · Sat long ride · Sun tennis & sacred climb · bayou Mon/Wed/Fri</div>
+  <div class="header-tag" id="headerTag">BOSTON QUALIFIER</div>
+  <div class="header-title">Marathon Training Plan</div>
+  <div class="header-sub" id="headerSub"></div>
 </div>
 
 <div class="week-nav" id="weekNav">
   <div class="week-nav-row">
     <button class="nav-btn" id="prevBtn" onclick="changeWeek(-1)">← Prev</button>
-    <div style="text-align:center">
-      <div class="week-label" id="weekLabel">Week 1</div>
-      <div class="phase-label" id="phaseLabel">BASE PHASE</div>
+    <div class="week-centre" id="weekCentre" onclick="goToday()">
+      <div class="week-label" id="weekLabel">Week</div>
+      <div class="phase-label" id="phaseLabel"></div>
+      <div class="week-sum" id="weekSum"></div>
     </div>
     <button class="nav-btn" id="nextBtn" onclick="changeWeek(1)">Next →</button>
   </div>
+  <div class="block-tabs" id="blockTabs"></div>
   <div class="week-dots" id="weekDots"></div>
 </div>
 
 <div class="days" id="daysContainer"></div>
 
 <div class="notes-card" id="coachingNotes">
-  <div class="notes-label">COACHING NOTES — WEEK <span id="notesWeekNum">1</span></div>
+  <div class="notes-label">COACHING NOTES — <span id="notesWeek"></span></div>
   <div class="notes-body" id="notesBody"></div>
   <div class="notes-footer">
-    <strong>Daily constant:</strong> 'Mac ~1.5 hr every day — the bayou hour covers Mon/Wed/Fri. Rugby won't show on the watch; resting HR and HRV will. Log every ride, indoor included. When a week collapses, defend in order: the three bayou hours → the Sunday climb → Sunday tennis; everything else bends. Houston heat: ~500 ml extra per outdoor hour above 28°C.
+    <strong>Weekly constant:</strong> Monday swim and no run · two workouts at most · Wednesday and Sunday climbs · four short strength sessions, none on a climbing day. Easy days stay easy, and slower is always allowed. A pain that changes your stride ends the run. On a warm day, open the heat card before a workout, not after it goes wrong.
   </div>
 </div>
 
 <div class="notes-card">
-  <div class="notes-label">INTENSITY KEY</div>
-  <div class="key-item"><strong>Recovery:</strong> Deliberately slower than easy. Conversational+.</div>
-  <div class="key-item"><strong>Low aerobic:</strong> Natural easy pace. Can hold a full conversation.</div>
-  <div class="key-item"><strong>Moderate aerobic:</strong> Comfortable but purposeful. Short sentences.</div>
-  <div class="key-item"><strong>Threshold:</strong> Right at the edge of suffering. Few words at a time.</div>
-  <div class="key-item"><strong>VO₂max:</strong> Very challenging. Hard to speak. Not quite all-out.</div>
-  <div class="key-item"><strong>Speed/Sprint:</strong> 100% maximal effort.</div>
+  <details class="lib" id="switchCard">
+    <summary><span class="notes-label">THE SWITCH</span><span class="lib-hint"></span></summary>
+    <div id="switchBody"></div>
+  </details>
+</div>
+
+<div class="notes-card">
+  <div class="notes-label">PACES</div>
+  <div id="pacesBody"></div>
+</div>
+
+<div class="notes-card">
+  <details class="lib">
+    <summary><span class="notes-label">HEAT</span><span class="lib-hint"></span></summary>
+    <div id="heatBody"></div>
+  </details>
+</div>
+
+<div class="notes-card">
+  <details class="lib">
+    <summary><span class="notes-label">WHEN THINGS GO WRONG</span><span class="lib-hint"></span></summary>
+    <div class="rule" id="rulesBody"></div>
+  </details>
+</div>
+
+<div class="notes-card">
+  <details class="lib">
+    <summary><span class="notes-label">RACE DAY</span><span class="lib-hint"></span></summary>
+    <div class="rule" id="raceBody"></div>
+  </details>
+</div>
+
+<div class="notes-card">
+  <details class="lib">
+    <summary><span class="notes-label">WHAT CHANGED FROM THE B.A.A. PLAN</span><span class="lib-hint"></span></summary>
+    <div class="rule" id="changesBody"></div>
+  </details>
 </div>
 
 <div class="notes-card">
@@ -163,91 +261,312 @@
   </details>
 </div>
 
+<div class="footer">
+  Built on the B.A.A. Boston Marathon Level Four plan and pace chart, adapted.<br>
+  The plan this one replaced: <a href="archive/tri-plan-v1/" target="_blank" rel="noopener">Tri + Rugby, 16 weeks (tri-plan-v1)</a>
+</div>
+
 <div style="height:40px"></div>
 
 <script>
-const PHASE_COLORS = { base: "#2dd4bf", build: "#f59e0b", peak: "#ef4444" };
-const getPhase = w => w <= 6 ? "base" : w <= 11 ? "build" : "peak";
-const isRecovery = w => [4,8,12].includes(w);
-const isTaper = w => w === 16;
-const hasTransRun = w => [2,4,6,8].includes(w);
-const hasBrick = w => w === 10;
-const isTTWeek = w => [2,9,16].includes(w);
+// ══════════════════════════════════════════════════════════════════════════════════════════
+// CONFIG — the only place paces, race times, gate thresholds and switch values live.
+// Workout and note text never contains a pace or a time: it holds tokens ({mp}, {easy}, {g1.bq} …)
+// that are filled from this object when the page renders.
+// The Switch card can override the switch values and the fitness time on one device; these are the defaults
+// every device starts from. To change something everywhere, edit it here and push.
+// ══════════════════════════════════════════════════════════════════════════════════════════
+const CONFIG = {
 
-const TYPE_META = {
-  swim:     { icon: "🏊", color: "#38bdf8" },
-  bike:     { icon: "🚴", color: "#4ade80" },
-  run:      { icon: "🏃", color: "#fb923c" },
-  climb:    { icon: "🧗", color: "#c084fc" },
-  strength: { icon: "💪", color: "#f472b6" },
-  rugby:    { icon: "🏉", color: "#facc15" },
-  reserve:  { icon: "🎾", color: "#a3e635" },
-  social:   { icon: "🌆", color: "#2dd4bf" },
-  bayou:    { icon: "🐕", color: "#94a3b8" },
-  walk:     { icon: "🐕", color: "#94a3b8" },
-  rest:     { icon: "😴", color: "#64748b" },
+  // ── Goal and current fitness, both written as marathon times ──
+  goalMarathon: "2:49:00",      // target. The men's 18–34 standard less six minutes: 43 s inside the Boston 2027 cut-off line
+  standardMarathon: "2:55:00",  // B.A.A. qualifying standard, men 18–34
+  cutoff2027: "5:17",           // how far under the standard a time had to be for Boston 2027
+  fitnessMarathon: "3:25:00",   // fitness index: the marathon equivalent of the latest benchmark. PROVISIONAL until the 31 Dec time trial
+
+  // ── Which pace profile each kind of run uses from B.A.A. week 1 on. Lead-in weeks always use fitness paces. ──
+  // "fitness" follows the fitness index and never runs faster than the goal paces. "goal" forces the goal paces.
+  paceSource: {
+    easy: "fitness",            // easy and aerobic runs: "fitness" | "goal"
+    quality: "fitness",         // MP, HMP, 10K and 5K work: "fitness" | "goal"
+  },
+  leadInEasyFloor: "8:30",      // lead-in weeks: easy runs no faster than this per mile, whatever a time trial says
+
+  // ── Switches. Set them here, or in the Switch card on a device. ──
+  lottery: "pending",           // Cherry Blossom Double Blossom lottery: "pending" | "in" | "out"
+  grandmas: "race",             // how Grandma's is run: "race" (pace rule) | "bq" (goal pace) | "steady" (fallback)
+  route: "pending",             // what follows Grandma's: "pending" (shows the CIM route) | "done" | "cim" |
+                                //   "erie" | "erieExit" (Erie called off at Gate 4) | "erieDone" | "erieCim"
+  weddingDate: "",              // "2027-07-24" style, once the date is fixed. Marks the week and shows its rule.
+  boston2028RegistrationCloses: "",   // "2027-09-17" style, once the B.A.A. publishes it. Erie counts for 2028 only if this is after 12 Sep 2027.
+  cimDateConfirmed: false,      // true once CIM confirms Sunday 5 December 2027. Any other date needs the last block re-cut.
+
+  // ── Race-day targets: how far behind the fitness index to aim ──
+  raceMargin: {
+    first: 0.03,                // a first marathon: index plus 3%
+    earned: 0.02,               // … plus 2% if both Gate 2 sessions were run at index pace and felt controlled
+    steady: 0.06,               // the under-prepared fallback: index plus 6%
+    second: 0.01,               // CIM, a later marathon in cool air: index plus 1%
+  },
+
+  // ── B.A.A. pace chart: minutes per mile, by goal marathon time. Values as printed, with one correction. ──
+  chart: {
+    goal:    ["2:45:00", "3:00:00", "3:15:00", "3:30:00", "3:45:00", "4:00:00", "4:15:00", "4:30:00", "4:45:00", "5:00:00"],
+    fiveK:   ["5:20", "6:00", "6:25", "6:55", "7:25", "7:55", "8:25", "8:55", "9:25", "9:55"],
+    tenK:    ["5:45", "6:18", "6:48", "7:20", "7:50", "8:20", "8:50", "9:25", "9:55", "10:25"],   // 4:45 column printed as 10:25, a repeat of the 5:00 value; the row's 30 s steps give 9:55
+    hmp:     ["6:00", "6:38", "7:08", "7:40", "8:15", "8:48", "9:18", "9:50", "10:25", "10:55"],
+    mp:      ["6:20", "6:55", "7:30", "8:03", "8:38", "9:13", "9:45", "10:20", "10:55", "11:30"],  // not used: MP is computed as marathon time ÷ 26.2 miles
+    easy:    ["7:15", "7:53", "8:33", "9:10", "9:50", "10:30", "11:13", "11:40", "12:25", "13:10"],
+    aerobic: ["6:50", "7:25", "8:00", "8:40", "9:18", "9:55", "10:33", "11:08", "11:45", "12:25"],
+  },
+
+  // ── Gate thresholds. Race times, not paces. The Switch card prints the rules that use them. ──
+  gates: {
+    g1: {                       // Sun 4 Apr 2027 — 10 Mile
+      bq: "59:30",              // at or under: Grandma's at goal pace
+      promote: "1:00:30",       // at or under: can still be promoted to goal pace at Gate 2
+      race: "1:02:45",          // at or under: race by the pace rule, Erie stays possible. Slower: CIM is the attempt
+      soloAllowance: "0:45",    // a solo time trial that misses a line by less than this counts as inside it
+    },
+    g2: {                       // Sat 15 May and Sat 5 Jun 2027 — marathon-pace sessions at true goal pace
+      fade: "0:05",             // last two miles no more than this much slower per mile than the first two
+      outdoorMax: 36,           // heat number above which the session goes on a treadmill
+    },
+    g3: { erie: "2:51:30" },    // Sat 19 Jun 2027 — Grandma's result, heat taken off. At or under the goal: done. At or under this: Erie
+    g5: { near: "2:53:00" },    // Sun 12 Sep 2027 — Erie result: a third marathon is considered only at or under this
+    g6: {                       // Sun 31 Oct 2027 — half marathon
+      bq: "1:20:00",            // at or under: CIM at goal pace
+      standard: "1:22:45",      // at or under: CIM inside the standard. Slower: the pace rule
+    },
+  },
+
+  // ── What the January time trials say about the year: 5K times on 28 Jan ──
+  outlook: { live: "18:30", possible: "19:30", long: "20:30" },
+
+  // ── Heat. Heat number = air temperature + dew point, both °C, at the start of the run. ──
+  heat: {
+    points: [[20, 0], [25.6, 0.5], [31.1, 1], [36.7, 2], [42.2, 3], [47.8, 4.5], [53.3, 6], [58.9, 8], [64.4, 10]],   // [heat number, % slower]; straight lines between points
+    longRunAdd: 3,              // runs longer than 90 minutes: add this to the start reading
+    mpFirst: 43,                // at or above: marathon-pace miles go first in a long run, not last
+    mpIndoors: 48,              // at or above: marathon-pace blocks of 6 miles or more go on a treadmill
+    allIndoors: 54,             // at or above: every workout goes indoors or to another day
+    raceAdjust: 26,             // race morning: at or above, add the heat percentage to the target from mile one
+    raceOff: 37,                // race morning: at or above, no qualifying attempt today
+  },
 };
 
-// ── TRIATHLON WORKOUT DATA (Fitzgerald 16-week Olympic template) ──
-// S[w] = [intensity swim (Mon), base swim (Wed)]
-// B[w] = [intensity bike (Tue), long bike (Sat)]
-// R[w] = [intensity run (Wed), long run (Fri)]
-const S = { // Swims: [monSwim (intensity), thuSwim (base)]
-  1:[["Swim Base: 800 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 2×100 @ moderate aerobic, RI=0:05\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base: 800 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 2×100 @ moderate aerobic, RI=0:05\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  2:[["Swim Base: 900 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×100 @ moderate aerobic, RI=0:05\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base: 900 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×100 @ moderate aerobic, RI=0:05\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  3:[["Swim Fartlek + Sprint: 1000 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×100 (25 easy/25 hard), RI=0:10\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base: 1000 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×100 @ moderate aerobic, RI=0:05\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  4:[["Swim Fartlek + Sprint: 900 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×100 (25 build/25 descend) moderate→threshold, RI=0:10\nCD: 200 @ low aerobic"],["Swim Base: 800 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 2×100 @ moderate aerobic, RI=0:05\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  5:[["Swim Fartlek + Sprint: 1100 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×100 (25 easy/25 hard), RI=0:10\n4×25 @ speed, RI=0:20\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base: 1100 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 5×100 @ moderate aerobic, RI=0:05\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  6:[["Swim Fartlek + Sprint: 1100 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×100 (25 build/25 descend) moderate→threshold, RI=0:10\n8×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base: 1200 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 6×100 @ moderate aerobic, RI=0:05\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  7:[["Swim Threshold + Sprint: 1200 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×200 @ threshold, RI=0:45\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base + Lactate: 1275 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×100 @ moderate aerobic, RI=0:05\n5×75 @ VO₂max, RI=0:45\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  8:[["Swim Threshold + Sprint: 900 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 2×200 @ threshold, RI=0:45\nCD: 200 @ low aerobic"],["Swim Base + Lactate: 1000 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 2×100 @ moderate aerobic, RI=0:05\n4×75 @ VO₂max, RI=0:45\nCD: 200 @ low aerobic"]],
-  9:[["Swim Threshold + Sprint: 1400 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×200 @ threshold, RI=0:45\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base + Lactate: 1350 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×100 @ moderate aerobic, RI=0:05\n6×75 @ VO₂max, RI=0:45\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  10:[["Swim Threshold + Sprint: 1400 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×200 @ threshold, RI=0:30\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base + Lactate: 1350 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×100 @ moderate aerobic, RI=0:05\n6×75 @ VO₂max, RI=0:30\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  11:[["Swim Threshold + Sprint: 1400 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×200 @ threshold, RI=0:20\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base + Lactate: 1350 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×100 @ moderate aerobic, RI=0:05\n6×75 @ VO₂max, RI=0:20\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  12:[["Swim Threshold + Sprint: 1200 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×200 @ threshold, RI=0:45\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base + Lactate: 1100 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 2×100 @ moderate aerobic, RI=0:05\n4×75 @ VO₂max, RI=0:45\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  13:[["Swim Threshold + Sprint: 1500 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×300 @ threshold, RI=1:00\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base + Lactate: 1500 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×100 @ moderate aerobic, RI=0:05\n5×100 @ VO₂max, RI=1:00\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  14:[["Swim Threshold + Sprint: 1500 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×300 @ threshold, RI=1:00\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base + Lactate: 1500 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×100 @ moderate aerobic, RI=0:05\n5×100 @ VO₂max, RI=1:00\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  15:[["Swim Threshold + Sprint: 1500 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 3×300 @ threshold, RI=0:30\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"],["Swim Base + Lactate: 1500 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 4×100 @ moderate aerobic, RI=0:05\n5×100 @ VO₂max, RI=0:30\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
-  16:[["Swim Threshold + Sprint: 900 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 2×200 @ threshold, RI=0:45\nCD: 200 @ low aerobic"],["Swim Base + Lactate: 1100 yd","WU: 200 @ low aerobic\n4×25 drills, RI=0:10\nMS: 2×100 @ moderate aerobic, RI=0:05\n4×75 @ VO₂max, RI=0:45\n4×25 kick, RI=0:15\nCD: 200 @ low aerobic"]],
+// ── TIME AND PACE HELPERS ──
+const MARATHON_MI = 26.21875;      // the marathon, in miles
+const MILE_M = 1609.344;
+function sec(t) {
+  const p = String(t).split(":").map(Number);
+  return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1];
+}
+function two(n) { return String(n).padStart(2, "0"); }
+function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ":" + two(s % 60); }
+function hmmss(s) {
+  s = Math.round(s);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  return (h ? h + ":" + two(m) : String(m)) + ":" + two(s % 60);
+}
+// Reads a typed time. Accepts colons, dots or spaces between the parts, or digits alone,
+// so a phone's number pad is enough. Returns the time with colons, or null.
+function parseTime(raw) {
+  const s = String(raw).trim();
+  let parts;
+  if (/^\d+$/.test(s)) {
+    if (s.length < 3 || s.length > 6) return null;
+    parts = s.length <= 4 ? [s.slice(0, -2), s.slice(-2)] : [s.slice(0, -4), s.slice(-4, -2), s.slice(-2)];
+  } else {
+    parts = s.split(/[:.,;\s]+/);
+  }
+  if (parts.length < 2 || parts.length > 3 || parts.some(x => !/^\d{1,3}$/.test(x))) return null;
+  const n = parts.map(Number);
+  if (n[n.length - 1] > 59 || (n.length === 3 && n[1] > 59)) return null;
+  return n.length === 3 ? n[0] + ":" + two(n[1]) + ":" + two(n[2]) : n[0] + ":" + two(n[1]);
+}
+
+// ── PACE PROFILES ──
+// One marathon time in, seven paces out. MP is the true pace of that marathon; the chart's own MP row runs
+// 1–4 s/mile slow. Everything else is read off the B.A.A. chart, interpolated between its columns.
+function chartPace(kind, T) {
+  const xs = CONFIG.chart.goal.map(sec), ys = CONFIG.chart[kind].map(sec);
+  let i = 0;
+  while (i < xs.length - 2 && T > xs[i + 1]) i++;
+  const f = (T - xs[i]) / (xs[i + 1] - xs[i]);      // outside the chart this extends its first or last segment
+  return ys[i] + f * (ys[i + 1] - ys[i]);
+}
+function profileFor(T) {
+  const p = { mp: T / MARATHON_MI };
+  for (const k of ["fiveK", "tenK", "hmp", "aerobic", "easy"]) p[k] = chartPace(k, T);
+  p.hm10k = (p.hmp + p.tenK) / 2;                  // the B.A.A.'s "HM–10K pace"
+  return p;
+}
+const PACE_KINDS = ["easy", "aerobic", "mp", "hmp", "hm10k", "tenK", "fiveK"];
+const PACE_NAMES = { easy: "Easy", aerobic: "Aerobic", mp: "Marathon (MP)", hmp: "Half marathon (HMP)", hm10k: "HM–10K", tenK: "10K reps", fiveK: "5K reps" };
+const PACE_EFFORT = {
+  easy: "full conversation", aerobic: "short sentences", mp: "a sentence at a time", hmp: "a few words at a time",
+  hm10k: "a few words", tenK: "hard to speak", fiveK: "hard to speak; short reps only",
 };
 
-const B = { // Bikes: [tueBike (intensity), satBike (endurance)]
-  1:[["Foundation Bike: 30 min","WU: 10 min @ moderate aerobic\nMS: 10 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Bike: 30 min","WU: 10 min @ moderate aerobic\nMS: 10 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  2:[["Foundation Bike: 45 min","WU: 10 min @ moderate aerobic\nMS: 25 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Bike: 45 min","WU: 10 min @ moderate aerobic\nMS: 25 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  3:[["Foundation Bike: 1 hr","WU: 10 min @ moderate aerobic\nMS: 40 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Bike: 1 hr","WU: 10 min @ moderate aerobic\nMS: 40 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  4:[["Bike Short Hills: 45 min","WU: 10 min @ moderate aerobic\nMS: 4×1-min hill climbs @ speed\nFill remaining at moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Bike: 30 min","WU: 10 min @ moderate aerobic\nMS: 10 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  5:[["Bike Short Hills: 50 min","WU: 10 min @ moderate aerobic\nMS: 5×1-min hill climbs @ speed\nFill remaining at moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Bike: 1 hr","WU: 10 min @ moderate aerobic\nMS: 40 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  6:[["Bike Short Hills: 55 min","WU: 10 min @ moderate aerobic\nMS: 6×1-min hill climbs @ speed\nFill remaining at moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Bike: 1 hr","WU: 10 min @ moderate aerobic\nMS: 40 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  7:[["Bike Long Hills: 1 hr","WU: 10 min @ moderate aerobic\nMS: 2×5-min hill climbs @ VO₂max\nFill remaining at moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Bike: 1:15","WU: 10 min @ moderate aerobic\nMS: 55 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  8:[["Bike Lactate Intervals: 1 hr","WU: 10 min @ moderate aerobic\nMS: 2×3-min @ VO₂max, flat/rolling\nFill remaining at moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Bike: 1 hr","WU: 10 min @ moderate aerobic\nMS: 40 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  9:[["Bike Long Hills: 1:05","WU: 10 min @ moderate aerobic\nMS: 3×5-min hill climbs @ VO₂max\nFill remaining at moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Bike: 1:15","WU: 10 min @ moderate aerobic\nMS: 55 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  10:[["Bike Lactate Intervals: 1:15","WU: 10 min @ moderate aerobic\nMS: 4×3-min @ VO₂max, flat/rolling\nFill remaining at moderate aerobic\nCD: 10 min @ moderate aerobic"],["Brick Workout: 1:20","Bike 1 hr @ moderate aerobic\nthen immediately Run 20 min @ moderate aerobic"]],
-  11:[["Bike Long Hills: 1:10","WU: 10 min @ moderate aerobic\nMS: 4×5-min hill climbs @ VO₂max\nFill remaining at moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Bike: 1:30","WU: 10 min @ moderate aerobic\nMS: 1 hr 10 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  12:[["Tempo Bike: 45 min","WU: 8 min @ moderate aerobic\nMS: 2×10 min @ threshold, 10 min active recovery between\nCD: 7 min @ moderate aerobic"],["Recovery Bike: 20 min","WU: 10 min @ recovery\nCD: 10 min @ recovery"]],
-  13:[["Tempo Bike: 55 min","WU: 17 min @ moderate aerobic\nMS: 22 min @ threshold\nCD: 16 min @ moderate aerobic"],["Foundation Bike: 1:45","WU: 10 min @ moderate aerobic\nMS: 1 hr 25 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  14:[["Tempo Bike: 55 min","WU: 17 min @ moderate aerobic\nMS: 22 min @ threshold\nCD: 16 min @ moderate aerobic"],["Foundation Bike: 1:45","WU: 10 min @ moderate aerobic\nMS: 1 hr 25 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  15:[["Tempo Bike: 1:05","WU: 21 min @ moderate aerobic\nMS: 24 min @ threshold\nCD: 20 min @ moderate aerobic"],["Long Bike: 2 hrs","WU: 10 min @ moderate aerobic\nMS: 1 hr 40 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  16:[["Tempo Bike: 45 min","WU: 8 min @ moderate aerobic\nMS: 2×10 min @ threshold, 10 min active recovery between\nCD: 7 min @ moderate aerobic"],["Recovery Bike: 20 min","WU: 10 min @ recovery\nCD: 10 min @ recovery"]],
-};
+// Which profile a kind of run uses. Lead-in weeks are always fitness.
+function sourceFor(kind, st, ctx) {
+  if (ctx && ctx.block === "prep") return "fitness";
+  return (kind === "easy" || kind === "aerobic" ? st.paceSource.easy : st.paceSource.quality) === "goal" ? "goal" : "fitness";
+}
+// The pace a session shows. Fitness paces stop at the goal paces: once fitness passes the goal, the goal sets the pace.
+function paceSec(kind, st, ctx, force) {
+  const goal = profileFor(sec(st.goalMarathon))[kind];
+  const src = force || sourceFor(kind, st, ctx);
+  if (src === "goal") return goal;
+  if (kind === "mp" && ctx && ctx.race === "erie" && !force) return goal;   // the Erie block exists only for a goal-pace attempt
+  const fit = profileFor(sec(st.fitnessMarathon))[kind];
+  if (force === "fitness") return fit;                                   // {fit.mp}: the raw index pace
+  let p = Math.max(fit, goal);
+  if (ctx && ctx.block === "prep" && kind === "easy") p = Math.max(p, sec(CONFIG.leadInEasyFloor));
+  return p;
+}
 
-const R = { // Runs: [wedRun (intensity), friRun (endurance/long)]
-  1:[["Foundation Run: 25 min","WU: 10 min @ moderate aerobic\nMS: 5 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Run: 25 min","WU: 10 min @ moderate aerobic\nMS: 5 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  2:[["Foundation Run: 30 min","WU: 10 min @ moderate aerobic\nMS: 10 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Run: 30 min","WU: 10 min @ moderate aerobic\nMS: 10 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  3:[["Foundation Run: 35 min","WU: 10 min @ moderate aerobic\nMS: 15 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"],["Foundation Run: 35 min","WU: 10 min @ moderate aerobic\nMS: 15 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  4:[["Fartlek Run: 30 min","WU: 5 min @ moderate aerobic\nMS: 6×30s @ VO₂max w/ active recovery\nFill to 30 min total\nCD: 5 min @ moderate aerobic"],["Foundation Run: 30 min","WU: 10 min @ moderate aerobic\nMS: 10 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  5:[["Fartlek Run: 30 min","WU: 5 min @ moderate aerobic\nMS: 8×30s @ VO₂max w/ active recovery\nFill to 30 min total\nCD: 5 min @ moderate aerobic"],["Foundation Run: 1 hr","WU: 10 min @ moderate aerobic\nMS: 40 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  6:[["Fartlek Run: 35 min","WU: 5 min @ moderate aerobic\nMS: 8×30s @ VO₂max w/ active recovery\nFill to 35 min total\nCD: 5 min @ moderate aerobic"],["Foundation Run: 45 min","WU: 10 min @ moderate aerobic\nMS: 25 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  7:[["Run Lactate Intervals: 32 min","WU: 10 min @ low aerobic\nMS: 12×30s @ VO₂max w/ 30s active recovery @ low aerobic\nCD: 10 min @ low aerobic"],["Foundation Run: 50 min","WU: 10 min @ moderate aerobic\nMS: 30 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  8:[["Run Lactate Intervals: 32 min","WU: 10 min @ low aerobic\nMS: 12×30s @ VO₂max w/ 30s active recovery @ low aerobic\nCD: 10 min @ low aerobic"],["Foundation Run: 45 min","WU: 10 min @ moderate aerobic\nMS: 25 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  9:[["Run Lactate Intervals: 34 min","WU: 10 min @ low aerobic\nMS: 14×30s @ VO₂max w/ 30s active recovery @ low aerobic\nCD: 10 min @ low aerobic"],["Foundation Run: 55 min","WU: 10 min @ moderate aerobic\nMS: 35 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  10:[["Run Lactate Intervals: 36 min","WU: 10 min @ low aerobic\nMS: 8×1 min @ VO₂max w/ 1-min active recovery @ low aerobic\nCD: 10 min @ low aerobic"],["Foundation Run: 40 min","WU: 10 min @ moderate aerobic\nMS: 20 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  11:[["Run Lactate Intervals: 40 min","WU: 10 min @ low aerobic\nMS: 10×1 min @ VO₂max w/ 1-min active recovery @ low aerobic\nCD: 10 min @ low aerobic"],["Long Run: 1:05","WU: 10 min @ moderate aerobic\nMS: 45 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  12:[["Tempo Run: 30 min","WU: 10 min @ low aerobic\nMS: 10 min @ threshold\nCD: 10 min @ low aerobic"],null],
-  13:[["Tempo Run: 32 min","WU: 10 min @ low aerobic\nMS: 12 min @ threshold\nCD: 10 min @ low aerobic"],["Long Run: 1:05","WU: 10 min @ moderate aerobic\nMS: 45 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  14:[["Tempo Run: 32 min","WU: 10 min @ low aerobic\nMS: 12 min @ threshold\nCD: 10 min @ low aerobic"],["Long Run: 1:05","WU: 10 min @ moderate aerobic\nMS: 45 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  15:[["Tempo Run: 36 min","WU: 10 min @ low aerobic\nMS: 16 min @ threshold\nCD: 10 min @ low aerobic"],["Long Run: 1:05","WU: 10 min @ moderate aerobic\nMS: 45 min @ moderate aerobic\nCD: 10 min @ moderate aerobic"]],
-  16:[["Tempo Run: 30 min","WU: 10 min @ low aerobic\nMS: 10 min @ threshold\nCD: 10 min @ low aerobic"],null],
-};
+// ── DANIELS–GILBERT RACE EQUIVALENCE (turns a benchmark into a marathon-equivalent time) ──
+const EVENTS = { "5K": 5000, "10K": 10000, "10 mile": 10 * MILE_M, "Half marathon": 21097.5, "Marathon": 42195 };
+function vo2(v) { return -4.60 + 0.182258 * v + 0.000104 * v * v; }                 // v in metres per minute
+function pctMax(t) { return 0.8 + 0.1894393 * Math.exp(-0.012778 * t) + 0.2989558 * Math.exp(-0.1932605 * t); }  // t in minutes
+function vdot(distM, s) { const t = s / 60; return vo2(distM / t) / pctMax(t); }
+function equivTime(distM, V) {
+  let lo = 1, hi = 2000;
+  for (let i = 0; i < 100; i++) { const mid = (lo + hi) / 2; if (vo2(distM / mid) / pctMax(mid) > V) lo = mid; else hi = mid; }
+  return ((lo + hi) / 2) * 60;
+}
+function marathonEquiv(distM, s) { return equivTime(EVENTS["Marathon"], vdot(distM, s)); }
+function equivOf(marathonS, distM) { return equivTime(distM, vdot(EVENTS["Marathon"], marathonS)); }
+
+// ── HEAT ──
+// Heat number in, percentage slower out. Null above the last point: no workout outdoors.
+function heatPct(n) {
+  const pts = CONFIG.heat.points;
+  if (n <= pts[0][0]) return 0;
+  for (let i = 1; i < pts.length; i++) {
+    if (n <= pts[i][0]) return pts[i - 1][1] + (n - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]) * (pts[i][1] - pts[i - 1][1]);
+  }
+  return null;
+}
+
+// ── OUTSIDE DATES ──
+const GATE_EVENT = { g1: "10 mile", g6: "Half marathon" };
+const ERIE_ISO = "2027-09-12";
+function regStatus() {
+  const d = String(CONFIG.boston2028RegistrationCloses || "").trim();
+  if (!d) return "The B.A.A. has not published the dates. Erie counts for 2028 only if registration is still open after 12 September 2027. Recent years point to 13–17 September, the day after Erie, but that is a pattern, not a promise: check baa.org from July and put the closing date in CONFIG.";
+  return d > ERIE_ISO
+    ? "Closes " + d + ", after Erie: an Erie time counts for 2028."
+    : "Closes " + d + ", before Erie: an Erie time cannot count for 2028. Gate 3 never chooses Erie.";
+}
+
+// ── RACE-DAY TARGETS ──
+// One target time per marathon, from the switch values and the fitness index.
+function safeLine() { return sec(CONFIG.standardMarathon) - sec(CONFIG.cutoff2027); }
+function raceTarget(st, race, variant) {
+  const goal = sec(st.goalMarathon), fit = sec(st.fitnessMarathon), m = CONFIG.raceMargin;
+  const rule = k => Math.max(goal, fit * (1 + m[k]));          // the pace rule never aims faster than the goal
+  if (race === "erie") return goal;
+  if (race === "cim") return rule("second");
+  if (st.grandmas === "bq") return goal;
+  if (st.grandmas === "steady") return fit * (1 + m.steady);
+  return rule(variant === "earned" ? "earned" : "first");
+}
+
+// ── TOKENS ──
+// {mp} {easy} …            pace for this week            → a pace per mile (easy adds " or slower")
+// {easy!}                   the same without the suffix
+// {mp+10} {mp-5}            offset in seconds per mile
+// {tenK|400}                pace plus the time for a rep of that many metres
+// {goal.mp} {fit.mp}        force a profile
+// {race.time} {race.pace}   this block's race target; {race.pace+5}; {race.split|10}; {race.split|half}; {race2.time} {race2.pace} (the "earned" target)
+// {goalTime} {fitTime} {stdTime} {safeTime}
+// {eq.5K.goal} {eq.10 mile.fit} …  the Daniels equivalent of the goal or the index at another distance
+// {g1.bq} … gate thresholds; {heat.mpFirst} … heat numbers; {outlook.live} …
+function fill(text, st, ctx) {
+  return String(text).replace(/\{([^{}]+)\}/g, (whole, body) => {
+    const out = token(body, st, ctx || {});
+    return out == null ? whole : out;
+  });
+}
+function token(body, st, ctx) {
+  const parts = body.split("|"), head = parts[0];
+  const simple = { goalTime: st.goalMarathon, fitTime: st.fitnessMarathon, stdTime: CONFIG.standardMarathon, safeTime: hmmss(safeLine()) };
+  if (parts.length === 1 && simple[head]) return simple[head];
+  if (head === "regStatus") return regStatus();
+  if (head === "cimStatus") return CONFIG.cimDateConfirmed
+    ? "Confirmed for Sunday 5 December 2027."
+    : "The date, Sunday 5 December 2027, is not yet confirmed. Any other date means the last block needs re-cutting.";
+  if (head === "conv") {                                   // {conv|g1.bq|Half marathon}: a gate time at its own distance, as another distance
+    const g = /^(g\d)\.(\w+)$/.exec(parts[1] || ""), from = g && GATE_EVENT[g[1]];
+    const v = g && CONFIG.gates[g[1]] && CONFIG.gates[g[1]][g[2]];
+    if (!from || !v || !EVENTS[parts[2]]) return null;
+    return hmmss(equivTime(EVENTS[parts[2]], vdot(EVENTS[from], sec(v))));
+  }
+
+  let m = /^(race2?)\.(time|pace|split)(?:([+\-])(\d+))?$/.exec(head);
+  if (m) {
+    if (!ctx.race) return null;
+    const t = raceTarget(st, ctx.race, m[1] === "race2" ? "earned" : null);
+    const off = m[3] ? (m[3] === "+" ? 1 : -1) * parseInt(m[4], 10) : 0;
+    if (m[2] === "time") return hmmss(t);
+    if (m[2] === "pace") return mmss(t / MARATHON_MI + off) + "/mi";
+    const miles = parts[1] === "half" ? MARATHON_MI / 2 : parseFloat(parts[1]);
+    return isNaN(miles) ? null : hmmss(t / MARATHON_MI * miles);
+  }
+  m = /^eq\.([^.]+)\.(goal|fit|std)$/.exec(head);
+  if (m) {
+    if (!EVENTS[m[1]]) return null;
+    const T = m[2] === "goal" ? st.goalMarathon : m[2] === "fit" ? st.fitnessMarathon : CONFIG.standardMarathon;
+    return hmmss(equivOf(sec(T), EVENTS[m[1]]));
+  }
+  m = /^(g\d|heat|outlook)\.(\w+)$/.exec(head);
+  if (m) {
+    const group = m[1][0] === "g" ? CONFIG.gates[m[1]] : CONFIG[m[1]];
+    const v = group && group[m[2]];
+    if (v == null || typeof v === "object") return null;
+    if (m[2] === "soloAllowance" || m[2] === "fade") return sec(v) + " s";
+    return String(v);
+  }
+  const ps = tokenPace(head, st, ctx);
+  if (ps == null) return null;
+  let out = mmss(ps.s) + "/mi";
+  if (parts[1]) out += " (" + mmss(ps.s * parseFloat(parts[1]) / MILE_M) + " each)";
+  else if (ps.kind === "easy" && !ps.bare && !ps.offset) out += " or slower";
+  return out;
+}
+function tokenPace(tok, st, ctx) {
+  const m = /^(?:(goal|fit)\.)?([A-Za-z0-9]+?)(!)?(?:([+\-])(\d+))?$/.exec(tok);
+  if (!m || !PACE_KINDS.includes(m[2])) return null;
+  const force = m[1] === "goal" ? "goal" : m[1] === "fit" ? "fitness" : null;
+  const off = m[4] ? (m[4] === "+" ? 1 : -1) * parseInt(m[5], 10) : 0;
+  return { s: paceSec(m[2], st, ctx, force) + off, kind: m[2], bare: !!m[3], offset: off };
+}
+
+// ── CALENDAR ──
+const PLAN_START = Date.UTC(2026, 11, 21);     // Monday 21 December 2026
+const DAY_MS = 86400000;
+const WEEKS_TOTAL = 50;                        // to Sunday 5 December 2027
+const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function dayMs(weekIdx, dow) { return PLAN_START + (weekIdx * 7 + dow) * DAY_MS; }
+function isoDate(ms) { const d = new Date(ms); return d.getUTCFullYear() + "-" + two(d.getUTCMonth() + 1) + "-" + two(d.getUTCDate()); }
+function shortDate(ms) { const d = new Date(ms); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()]; }
+function weekRange(weekIdx) {
+  const a = new Date(dayMs(weekIdx, 0)), b = new Date(dayMs(weekIdx, 6));
+  return a.getUTCMonth() === b.getUTCMonth()
+    ? a.getUTCDate() + "–" + b.getUTCDate() + " " + MONTHS[b.getUTCMonth()]
+    : a.getUTCDate() + " " + MONTHS[a.getUTCMonth()] + " – " + b.getUTCDate() + " " + MONTHS[b.getUTCMonth()];
+}
+function weekIndexOf(year, monthIdx, day) {   // which plan week a calendar date falls in (may be out of range)
+  return Math.floor((Date.UTC(year, monthIdx, day) - PLAN_START) / (7 * DAY_MS));
+}
+function weekIndexOfIso(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").trim());
+  return m ? weekIndexOf(+m[1], +m[2] - 1, +m[3]) : null;
+}
 
 // ── EXERCISE LIBRARY ──
 // Every strength exercise links to a YouTube search for it rather than to one specific upload:
@@ -286,29 +605,29 @@ const EX = {
   slbalance:  { name:"Single-leg stance, eyes closed", q:"single leg balance eyes closed exercise", cue:"Stand on one leg beside a wall and close your eyes. The small ankle wobbles are the training." },
 };
 const TERMS = [
-  ["WU · MS · CD", "Warm-up, main set, cool-down."],
-  ["RI", "Rest interval between repeats. RI=0:10 means ten seconds on the wall."],
-  ["Drills", "Technique lengths (catch-up, fingertip drag, single-arm and the like). Slow and precise.", "freestyle swim drills for triathletes"],
-  ["Kick", "Kick-only lengths, with or without a board. Small, quick kicks from the hip.", "freestyle kick technique kickboard"],
-  ["Touch-and-go", "Turn at the wall without stopping, so a set swims as continuous distance."],
-  ["Strides", "Relaxed 15–20 s pick-ups to about 90% effort, walking back between them.", "running strides how to"],
-  ["Fartlek", "Short hard bursts inside an easy run, with easy running between."],
-  ["Brick", "Bike straight into a run with no break, to rehearse the transition."],
-  ["Transition run", "A short run straight off the bike. Heavy legs for the first few minutes are normal."],
+  ["WU · WD", "Warm-up and warm-down: easy running at the start and end of a session."],
+  ["MP · HMP", "Marathon pace and half-marathon pace."],
+  ["10K pace · 5K pace", "The B.A.A. chart's interval paces for reps. They are rep paces, not race predictions."],
+  ["HM–10K pace", "Midway between half-marathon pace and 10K pace."],
+  ["Easy run", "Conversational or recovery pace. Slower is always allowed."],
+  ["Aerobic run", "Steady running, 30–45 seconds a mile faster than easy. Not a workout."],
+  ["Strides", "Relaxed 20 s pick-ups to about 90% effort, walking back between them.", "running strides how to"],
+  ["Alternations", "Reps that swap between two paces with short rests: the B.A.A.'s uphill and downhill reps, run flat in spring and on an incline in autumn."],
+  ["Tempo", "A continuous run at half-marathon pace."],
+  ["Cutdown", "A continuous run that gets a little faster every mile or two."],
+  ["Marathon simulation", "A long run with easy miles first, then a block at marathon pace on tired legs, then easy miles to finish."],
+  ["Fartlek", "Short faster bursts inside an easy run, with easy running between."],
+  ["Time trial", "A solo, all-out effort over a measured distance. It sets your fitness index."],
+  ["Fitness index", "The marathon equivalent of your latest trial or race. It sets training paces; it is not a marathon you could run today."],
+  ["Pace rule", "Race-day target for a first marathon: the fitness index plus 3%."],
+  ["Heat number", "Air temperature plus dew point, both in °C, at the start of the run."],
+  ["Rest · jog", "Between reps, rest means stand or walk and jog means an easy jog. Neither counts towards the day's miles."],
 ];
 function exLink(label, e) {
   return `<a class="ex" href="${yt(e.q)}" target="_blank" rel="noopener">${label}</a>`;
 }
 function linkify(txt) {
   return txt.replace(/\[\[([^\]|]+)\|([a-z0-9]+)\]\]/g, (m, label, key) => EX[key] ? exLink(label, EX[key]) : label);
-}
-function renderLibrary() {
-  const box = document.getElementById("exLibrary");
-  if (!box) return;
-  const items = Object.values(EX).slice().sort((a, b) => a.name.localeCompare(b.name));
-  const exHtml = items.map(e => `<div class="lib-item">${exLink(e.name, e)}<div class="lib-cue">${e.cue}</div></div>`).join("");
-  const termHtml = TERMS.map(([term, def, q]) => `<div class="lib-item">${q ? exLink(term, {q}) : `<span class="term">${term}</span>`}<div class="lib-cue">${def}</div></div>`).join("");
-  box.innerHTML = `<div class="lib-h">STRENGTH EXERCISES</div>${exHtml}<div class="lib-h">TERMS IN THE WORKOUTS</div>${termHtml}`;
 }
 
 // ── STRENGTH TIME MODEL ──
@@ -353,7 +672,7 @@ function doseText(e) {
   if (e.hold) return (e.reps > 1 ? `${e.reps} × ${e.hold} s` : `${e.hold} s`) + each;
   return `${e.reps}${each || " reps"}`;
 }
-function renderSeg(n, seg) {
+function renderSeg(seg) {
   const p = segParts(seg), L = "ABCDEFG", lines = [seg.intro, ""];
   seg.blocks.forEach((b, i) => {
     const r = b.rounds || 1, multi = b.ex.length > 1;
@@ -366,12 +685,14 @@ function renderSeg(n, seg) {
   if (seg.outro) lines.push(seg.outro);
   const m = x => (x / 60).toFixed(1);
   lines.push(`Estimate ≈ ${m(p.total)} min: ${m(p.work)} working · ${m(p.rest)} resting · ${m(p.change)} set-up and changeovers.`);
-  return [`Strength ${n} — ${seg.name}: ~${Math.round(p.total / 60)} min`, lines.join("\n")];
+  return [`Strength — ${seg.name}: ~${Math.round(p.total / 60)} min`, lines.join("\n")];
 }
 
+
 // ── STRENGTH: four ~15 min segments, doable anywhere (floor, a wall, a step or kerb), none on climbing days ──
-// Mon single-leg · Tue push + shoulder balance · Thu core + neck (before contact, leg-light)
-// Fri posterior chain (hamstring eccentrics as far from Thursday's rugby as the week allows)
+// Exercises, doses and the time model are carried over from the Tri + Rugby plan (tri-plan-v1) unchanged.
+// Mon core + neck (rest day, leg-light) · Tue posterior chain (as far from the next long run as the week allows)
+// Single-leg and push swap between Thu and Fri so a leg session is never the day before a workout or a long run.
 const SEG = {
   legs: {
     base: { name: "Single-Leg + Floor + Balance",
@@ -396,7 +717,7 @@ const SEG = {
           { k:"cossack", label:"Cossack squat", reps:5, sides:2, sec:4, note:"only as deep as you control" },
           { k:"slbalance", label:"Single-leg stance, eyes closed", reps:1, hold:20, sides:2, unit:"leg" } ] },
       ],
-      outro: "The first week of the Bulgarians, stop each set two or three reps short of failure; Tuesday's bike comes next." },
+      outro: "The first week of the Bulgarians, stop each set two or three reps short of failure; the week's long run is still to come." },
     peak: { name: "Single-Leg + Floor + Balance",
       intro: "Peak progressions: harder variants rather than more sets.",
       blocks: [
@@ -443,7 +764,7 @@ const SEG = {
   },
   core: {
     base: { name: "Core + Neck",
-      intro: "McGill's Big Three plus neck. Holds are 10 s in a descending pyramid: 5 holds, then 3, then 1. Leg-light on purpose; rugby tonight.",
+      intro: "McGill's Big Three plus neck. Holds are 10 s in a descending pyramid: 5 holds, then 3, then 1. Leg-light on purpose; this is the rest day.",
       blocks: [
         { ex: [ { k:"curlup", label:"McGill curl-up", reps:[5,3,1], hold:10, note:"about 30 s rest between tiers; hands under the lumbar arch" } ] },
         { ex: [ { k:"sideplank", label:"Side plank, knees bent", reps:[5,3,1], hold:10, sides:2, note:"alternate sides by tier, so one side rests while the other works" } ] },
@@ -471,7 +792,7 @@ const SEG = {
   },
   posterior: {
     base: { name: "Posterior Chain",
-      intro: "Hinge, glutes, hamstrings, and the hip stabiliser that guards your knees on every running day. Friday on purpose: the hamstring work lands as far from the next rugby session as the week allows.",
+      intro: "Hinge, glutes, hamstrings, and the hip stabiliser that guards your knees on every running day. Tuesday on purpose: the hamstring work lands as far from the next long run as the week allows.",
       blocks: [
         { rounds:3, rest:40, ex: [
           { k:"bridge", label:"Glute bridge", reps:12, sec:5, note:"2 s squeeze at the top" },
@@ -490,7 +811,7 @@ const SEG = {
           { k:"hamwalk", label:"Hamstring walkout", reps:6, sec:7, note:"hips up the whole time" },
           { k:"hipabd", label:"Side-lying hip abduction", reps:15, sides:2, sec:2.5, switch:8 } ] },
       ],
-      outro: "Expect a sore fortnight from the eccentric work. If the long run has flattened you, do this later in the day rather than straight after." },
+      outro: "Expect a sore fortnight from the eccentric work. If the run has flattened you, do this later in the day rather than straight after." },
     peak: { name: "Posterior Chain",
       intro: "Peak progressions: longer levers and a third round of walkouts.",
       blocks: [
@@ -503,233 +824,1114 @@ const SEG = {
       ] },
   },
 };
-const SEG_ORDER = { legs: 1, push: 2, core: 3, posterior: 4 };
 const STRENGTH = Object.fromEntries(Object.entries(SEG).map(([k, phases]) =>
-  [k, Object.fromEntries(Object.entries(phases).map(([ph, seg]) => [ph, renderSeg(SEG_ORDER[k], seg)]))]));
+  [k, Object.fromEntries(Object.entries(phases).map(([ph, seg]) => [ph, renderSeg(seg)]))]));
 
-// ── EVERYTHING ELSE ──
-const FIVEK = ["5K — Rice Trail","From 2324 Dryden Rd around the campus perimeter (~3.1 mi).\nRecovery-to-easy pace: it's the morning after Tuesday's bike, so let the legs set the speed. Cut it to 2 miles if they're heavy.\nWeeks 5+: easy-to-moderate on mornings you feel good.\nDoesn't feed the watch's fitness estimate — Monday's and Friday's runs do."];
-const FIVEK_OPT = ["5K — Rice Trail (optional)","Only if your legs feel fresh — you've got rugby tonight.\nSkip it without guilt on heavy weeks; rugby is the run today.\nIf you go: recovery pace, ~3.1 mi, same loop."];
-const FIVEK_OPT_TUE = ["5K — Rice Trail (optional)","Only if your legs feel fresh — the bike is today's work.\nKeep it easy enough that it doesn't dent the bike. Skip it without guilt on heavy weeks.\nIf you go: recovery pace, ~3.1 mi, same loop."];
-const FIVEK_TT = ["5K TIME TRIAL — Rice Loop","Your real fitness benchmark — no algorithm in between.\nIt stands in for this week's key run and should get the freshest legs of the week.\nSame loop, same start, same time of morning each time.\nWU: 10 min easy jog + 3 strides\nTT: 3.1 mi at comfortably-hard, even effort. Record time and average HR.\nCD: 5–10 min walk/jog\nCompare only to your own previous TTs (weeks 2, 9, 16)."];
-const LONGRUN_NOTE = "\n\nRun this at an honest moderate aerobic pace, not a shuffle — it's the training intent AND the watch's best weekly data point.";
-const INTRUN_NOTE = "\n\nBefore class. The key run lives on Monday because Sunday has no swim, bike, run or strength work, so your legs should be about as fresh as they get all week: better sessions, and cleaner data for the watch. Eat something small first. This and Friday's run are what the watch learns from.";
-const SWIM_MON_NOTE = "\n\nRight after class, when the pool is wide open. Swim sets continuously — touch-and-go at each 100, no stopping.";
-const SWIM_WED_NOTE = "\n\nRight after class. The harder swim of the week sits here because it loads shoulders and lungs and leaves the legs alone on their easy day between Tuesday's bike and Thursday's rugby. Continuous sets, touch-and-go.";
-const BIKE_TUE_NOTE = "\n\nIndoor at the rec centre, before or after class. The trip to campus is already happening, so there's nothing extra to prep. Resistance for the climbs. Log it as a workout.";
-const BIKE_SAT_NOTE = "\n\nFirst thing, outdoor — this is the ride where the road matters. Kit and bottles ready Friday night. Weather ruins it? Trainer, same duration, don't skip. This is the session you skip when tired. Log it. No court to get to any more, but early still beats the heat for most of the year.";
+// ══════════════════════════════════════════════════════════════════════════════════════════
+// SESSIONS — builders for every kind of session. Text holds pace tokens, never numbers.
+// Each run carries its miles (mi); week totals are always summed from the sessions, never typed.
+// A day's miles are warm-up + faster running + warm-down, as the B.A.A. counts them: timed recoveries
+// ("rest" = stand or walk, "jog" = an easy jog) are not counted. Quality sessions carry their parts so this can be checked.
+// ══════════════════════════════════════════════════════════════════════════════════════════
+const TYPE_META = {
+  swim:     { icon: "🏊", color: "#38bdf8" },
+  run:      { icon: "🏃", color: "#fb923c" },
+  climb:    { icon: "🧗", color: "#c084fc" },
+  strength: { icon: "💪", color: "#f472b6" },
+  rest:     { icon: "😴", color: "#64748b" },
+  race:     { icon: "🏁", color: "#c4b5fd" },
+  gate:     { icon: "🚦", color: "#facc15" },
+};
+const PHASE_COLORS = { prep: "#2dd4bf", build: "#f59e0b", specific: "#ef4444", taper: "#a78bfa", recovery: "#60a5fa", base: "#2dd4bf", maintain: "#4ade80" };
+
+const mileWord = n => (n === 1 ? "1 mile" : n + " miles");
+const run = (t, mi, d, extra) => Object.assign({ type: "run", t, d, mi }, extra || {});
+const tail = note => (note ? "\n\n" + note : "");
+const STRIDES = "Finish with 6 × 20 s strides inside the distance: smooth and quick, about 90% effort, never a sprint. Walk back between them.";
+const LONG_CAP = "Stop at 3 hours on your feet even if the miles are not done; at 2 h 30 min when the heat number is {heat.mpIndoors} or more.";
+const FUEL = "Over 90 minutes: carry carbohydrate and take it, starting at 25 minutes.";
+
+// ── Easy and aerobic running ──
+function E(mi, note) {
+  return run(`Easy run: ${mi} mi`, mi, `${mileWord(mi)} at {easy}.\nConversational the whole way. If full sentences get hard, slow down.` + tail(note));
+}
+function ES(mi, note) {
+  return run(`Easy run + strides: ${mi} mi`, mi, `${mileWord(mi)} at {easy}.\n${STRIDES}` + tail(note));
+}
+// Aerobic run: easy mile(s) either side of a steady block.
+function A(mi, aer, note) {
+  const e1 = Math.ceil((mi - aer) / 2), e2 = mi - aer - e1;
+  const d = `${mileWord(mi)}: ${mileWord(e1)} easy, ${mileWord(aer)} at {aerobic}` + (e2 > 0 ? `, ${mileWord(e2)} easy.` : ".") +
+    `\nSteady, not hard: short sentences are still possible. A quicker easy run, not a workout.`;
+  return run(`Aerobic run: ${mi} mi`, mi, d + tail(note), { parts: { wu: e1, work: aer, wd: e2 } });
+}
+function L(mi, note) {
+  const extra = (mi >= 11 ? "\n" + FUEL : "") + (mi >= 17 ? "\n" + LONG_CAP : "");
+  return run(`Long run: ${mi} mi`, mi, `${mileWord(mi)} at {easy}.\nStart slower than feels necessary. Time on your feet is the session.` + extra + tail(note), { long: true });
+}
+// Long run that finishes with an aerobic block.
+function LA(mi, aer, note) {
+  return run(`Long run: ${mi} mi`, mi, `${mileWord(mi)}: the first ${mi - aer} at {easy}, then ${mileWord(aer)} at {aerobic} if the legs are good.\nIf they are not, stay easy to the end. The distance is the session.` + (mi >= 11 ? "\n" + FUEL : "") + tail(note),
+    { long: true, parts: { wu: mi - aer, work: aer, wd: 0 } });
+}
+
+// ── Rep lines for quality sessions: each returns the text and the miles of faster running ──
+const distWord = m => (m % 1000 === 0 ? m / 1000 + "K" : m + " m");
+const rp = (n, m, kind, rest) => ({ txt: `${n} × ${distWord(m)} at {${kind}|${m}}, ${rest}`, mi: n * m / MILE_M });
+const al = (n, m, kindA, restA, kindB, restSets) => ({
+  txt: `${n} × (${distWord(m)} at {${kindA}|${m}}, ${restA} rest, ${distWord(m)} at {${kindB}|${m}})\n    ${restSets} rest between sets`, mi: n * 2 * m / MILE_M });
+const ml = (n, miles, kind, rest) => ({
+  txt: (n > 1 ? `${n} × ${mileWord(miles)}` : mileWord(miles)) + ` at {${kind}}` + (rest ? `, ${rest}` : ""), mi: n * miles });
+const free = (txt, mi) => ({ txt, mi });
+
+// Quality session: warm-up, main set, warm-down.
+function Q(title, mi, wu, main, wd, note, extra) {
+  const o = Object.assign({}, extra || {});
+  const lines = [`WU: ${mileWord(wu)} easy` + (o.wuNote === undefined ? ", then 4 × 20 s strides" : o.wuNote)];
+  delete o.wuNote;
+  main.forEach((m, i) => lines.push((i ? "    " : "MS: ") + m.txt));
+  if (wd > 0) lines.push(`WD: ${mileWord(wd)} easy`);
+  const work = main.reduce((a, m) => a + m.mi, 0);
+  return run(`${title}: ${mi} mi`, mi, lines.join("\n") + tail(note), Object.assign({ quality: true, parts: { wu, work, wd } }, o));
+}
+
+// ── The B.A.A. Level Four sessions, written once and reused by every block ──
+const FLAT_NOTE = "On flat ground. The B.A.A. runs these up and down a hill (up at 10K pace, down at marathon pace) for Boston. On the flat at the same paces the session is lighter than the hill version, on purpose: this year your legs are the limit, not your lungs.";
+const HILL_NOTE = "CIM rolls, so use a real incline if you can: a bridge, an overpass or a treadmill at 3–5%, up at the first pace and back down at the second. Flat is the fallback.";
+const MEASURED = "Measured route, pace screen covered: check only at each mile. Race day is paced from mile markers, not the watch.";
+const HEAT_FIRST = "Check the heat number before you start and run the pace the heat card gives.";
+
+// Tuesday: alternations (the B.A.A.'s uphill/downhill reps) and intervals.
+const alt = (n, m, mi, note) =>
+  Q("Alternations", mi, 2, [al(n, m, "tenK", m === 300 ? "30 s" : "45 s", "mp", "90 s")], 2, (note === HILL_NOTE ? HILL_NOTE : FLAT_NOTE + (note ? "\n" + note : "")));
+const alt800 = (n, mi, note) =>
+  Q("Alternations", mi, 2, [al(n, 800, "hmp", "60 s", "mp", "2 min")], 2, (note === HILL_NOTE ? HILL_NOTE : FLAT_NOTE + (note ? "\n" + note : "")));
+const intervals = (mi, main, note, wd) => Q("Intervals", mi, 2, main, wd == null ? 2 : wd, note);
+const hmTenK = n => free(`${n} × (2K at {hmp|2000}, 2 min rest, 1K at {tenK|1000}, 2 min rest)`, n * 3000 / MILE_M);
+// A light first session back: by effort, not pace.
+function fartlek(mi, n, note) {
+  return run(`Fartlek: ${mi} mi`, mi, `${mileWord(mi)} easy with ${n} × (1 min at 10K effort, 1 min easy) in the middle.\nBy effort, not by the watch. It should feel like play.` + tail(note), { quality: true, light: true });
+}
+
+// Friday: half-marathon-pace work.
+const hmpReps = (mi, main, note, wd) => Q("HMP reps", mi, 2, main, wd == null ? 2 : wd, note);
+const tempo = (mi, miles, note) => Q("HMP tempo", mi, 2, [ml(1, miles, "hmp", "continuous")], 2, note);
+
+// Saturday: marathon-pace long runs.
+const mpLong = (mi, wu, main, wd, note, extra) =>
+  Q("MP long run", mi, wu, main, wd, note, Object.assign({ long: true, wuNote: "" }, extra || {}));
+
+// Sunday: marathon simulations.
+function sim(mi, e1, mp, e2, note, extra) {
+  const d = `${mileWord(e1)} at {easy}\n${mileWord(mp)} at {mp}\n${mileWord(e2)} easy to finish\n\n` +
+    "Flat course. Take a drink and a gel into the marathon-pace block: race-day fuelling is rehearsed here.\n" +
+    "When the heat number is {heat.mpFirst} or more, turn it round: 2 miles easy, the marathon-pace miles while it is cool, then the easy miles." +
+    (mi >= 17 ? "\n" + LONG_CAP : "") + (note ? "\n" + note : "");
+  return run(`Marathon simulation: ${mi} mi`, mi, d, Object.assign({ long: true, quality: true, parts: { wu: e1, work: mp, wd: e2 } }, extra || {}));
+}
+
+// ── Time trial ──
+function TT5K(note) {
+  return Object.assign(run("5K time trial: 5.6 mi", 5.6,
+    "WU: 1.5 miles easy, then 4 × 20 s strides\n" +
+    "TT: 5K, all-out and even. A race against yourself, not a comfortably hard run. The first mile should feel a little too easy; the last should be the hardest running you have done this year.\n" +
+    "WD: 1 mile easy\n\n" +
+    "A track (12.5 laps of lane 1) or the same flat, measured, traffic-free loop every time. Time the measured distance with a stopwatch, not GPS distance.\n" +
+    "Afterwards open The Switch, put the time (and the weather, if it was warm) in the calculator and tap Use: every pace in the plan updates.\n" +
+    "A trial you know went wrong (blew up, ill, stopped) is not entered. The index only moves on a trial." + tail(note),
+    { parts: { wu: 1.5, work: 3.1, wd: 1 } }), { type: "gate", quality: true });
+}
+
+// ── Swim, climbing, rest ──
+const SWIM = {
+  t: "Recovery swim: 20–30 min", type: "swim",
+  d: "Easy and continuous, about 800–1,200 yd. No sets, no pace targets, no hard kicking; a pull buoy is fine when the legs are heavy.\nIt moves blood through tired legs without loading them, and keeps the feel for the water from the triathlon years.\nPool shut or day full? A 30-minute walk does the same job.",
+};
+const SWIM_SHORT = {
+  t: "Recovery swim: 15–20 min", type: "swim",
+  d: "Shorter this week. Easy and continuous, about 600–800 yd, pull buoy if you like.\nLoosen up and get out. Nothing in the pool this week makes you faster on race day.",
+};
+const SWIM_AFTER = {
+  t: "Easy swim or walk: 20–30 min", type: "swim",
+  d: "Only if it sounds good. Float, kick gently, or walk instead.\nNothing this week is training. It is all recovery.",
+};
+// Climbing: both entries are carried over word for word from the Tri + Rugby plan. Additions sit after the original text.
 const CLIMB_WED = ["Chill climb — socket default","This is the Wednesday socket, and the climb is its default occupant.\nBayou hour first, then the gym — the proven pattern.\nGuests take the slot when they come up: vinyl hour roughly monthly,\nwhatever else the calendar serves. On those weeks the climb just\nrests — no make-up, no debt. Sunday already secured climbing's place.\nNo grades, no projects. Podcast on. Leave when you've had enough."];
 const CLIMB_SUN = ["Chill climb — sacred","The anchor. After mass, never negotiated, never bumped.\nThe most collision-proof slot in the week is what makes climbing\na decades-long fixture instead of the thing that always gives way.\nEasy problems, mat time, audiobook. No goals, ever."];
-const RUGBY_THU = ["Rugby — HARC","Social rugby, once a week. Watch off for contact.\nIt's the week's sprint and agility work, so there's no need to add sprints elsewhere.\nTomorrow's long run is moderate on purpose. Eat properly after — you're fuelling Friday too.\nOptional: add a Rugby workout in Health afterwards so the record isn't blind."];
-const BAYOU = ["Bayou hour — 'Mac","At least an hour on the bayou.\nThe transition ritual between work and evening — and an hour of\nzone-1 movement that costs the training nothing.\nMon / Wed / Fri by default. Tuesday evening is free now,\nso it can stand in if one of those falls through."];
-const BAYOU_FRI = ["Bayou hour — 'Mac","At least an hour on the bayou.\nThe transition ritual between work and evening — and an hour of\nzone-1 movement that costs the training nothing.\nSteak nights (1st/3rd Fridays): go early so it's done before Baileson."];
-const SOCKET_MON = ["Open evening — slack","Deliberately empty. Ad-hoc invitations land here first,\nso they never eat an anchor. If nothing comes up, nothing happens —\nthat's the design working, not a gap."];
-const SOCKET_TUE = ["Open evening — flex","Free now that rugby is Thursday only. If a bayou day falls through,\nthe bayou hour moves here; otherwise it's as open as Monday."];
-const SOCKET_FRI = ["Open evening — social socket","Open by design. Steaks at Baileson on 1st/3rd Fridays;\nanything else the calendar offers. Whatever the evening becomes:\nSaturday's bike kit is laid out before you go, and home at a\nreasonable hour — the ride is first thing."];
-const TENNIS_SUN = ["Tennis with Soren","Standing court booking at Rice. A recurring booking is what survives\nbusy seasons: no weekly negotiation.\nIf it turns into a hard singles battle, expect Monday's key run to feel it a little."];
-const SOCKET_SAT = ["Open afternoon — slack","Deliberately open once the ride's done. Invitations, errands, a nap,\nwhatever the day brings. The second slack slot of the week,\nalongside Monday evening."];
-const WALK = ["Dog walk: ~1.5 hrs","Mac's daily walk / frisbee session.\nLeisurely — counts toward movement, not load."];
-const TRANS = ["Transition run: 10 min","Run 10 min @ moderate aerobic immediately after the bike — no break."];
+const CLIMB_ADD = {
+  long: "Added for the marathon plan: this follows the long run. Climb down rather than drop off. Tired legs land badly.",
+  after: "Added for the marathon plan: you ran hard this week. Climb down rather than drop off.",
+  taper: "Added for the marathon plan: inside ten days of a marathon, no falls and no jumping down. Climb down every problem, or keep to easy traverses.",
+  away: "Added for the marathon plan: if you are away for the race this weekend, the climb rests. No make-up, no debt.",
+  raceday: "Added for the marathon plan: race day, away from home. The climb rests this week. No make-up, no debt.",
+  recover: "Added for the marathon plan: the fortnight after a marathon the legs absorb landings badly. Mat time, stretching and the audiobook count. Climb down anything you get on.",
+};
+const climb = (base, add) => ({ t: base[0], d: base[1] + (add ? "\n\n" + CLIMB_ADD[add] : ""), type: "climb" });
+const rest = (t, d) => ({ t, d, type: "rest" });
+const REST_MON = rest("Rest day — no running", "The one day a week with no running. It is where the week's training turns into fitness.\nSwim easy, do the short strength session, and leave the legs alone.");
+const gate = (t, d) => ({ t, d, type: "gate" });
+const race = (t, mi, d, extra) => Object.assign({ t, d, mi, type: "race", quality: true }, extra || {});
+const str = (seg, phase) => ({ t: STRENGTH[seg][phase][0], d: STRENGTH[seg][phase][1], type: "strength", seg, phase });
 
-// ── BUILD WEEK ──
-// Rugby is social HARC rugby, Thursday only. High-intensity days: Mon (key run), Tue (bike), Thu (rugby).
-// Wednesday is the legs' easy day before rugby. Leg-heavy strength stays off the rugby day;
-// the Nordic segment sits on Friday, as far from the next rugby session as the week allows.
-function buildWeek(w) {
-  const phase = getPhase(w);
-  const swims = S[w], bikes = B[w], runs = R[w];
-  const strengthOn = !(isRecovery(w) || isTaper(w));
-  const days = [];
-
-  // MON: key run (TT wks 2/9/16) → class → base swim → single-leg → bayou → slack socket
-  const mon = [];
-  if (isTTWeek(w)) mon.push({t:FIVEK_TT[0], d:FIVEK_TT[1], type:"run"});
-  else mon.push({t:runs[0][0], d:runs[0][1] + INTRUN_NOTE, type:"run"});
-  mon.push({t:swims[1][0], d:swims[1][1] + SWIM_MON_NOTE, type:"swim"});
-  if (strengthOn) mon.push({t:STRENGTH.legs[phase][0], d:STRENGTH.legs[phase][1], type:"strength"});
-  mon.push({t:BAYOU[0], d:BAYOU[1], type:"bayou"});
-  mon.push({t:SOCKET_MON[0], d:SOCKET_MON[1], type:"social", opt:true});
-  days.push({ day:"Monday", sessions: mon });
-
-  // TUE: optional 5K → intensity bike at the rec centre (either side of class) → push + pull → flex evening
-  const tue = [
-    {t:FIVEK_OPT_TUE[0], d:FIVEK_OPT_TUE[1], type:"run", opt:true},
-    {t:bikes[0][0], d:bikes[0][1] + BIKE_TUE_NOTE, type:"bike"},
-  ];
-  if (strengthOn) tue.push({t:STRENGTH.push[phase][0], d:STRENGTH.push[phase][1], type:"strength"});
-  tue.push({t:SOCKET_TUE[0], d:SOCKET_TUE[1], type:"social", opt:true});
-  tue.push({t:WALK[0], d:WALK[1], type:"walk"});
-  days.push({ day:"Tuesday", sessions: tue });
-
-  // WED: easy 5K → class → harder swim → bayou → climb socket
-  days.push({ day:"Wednesday", sessions:[
-    {t:FIVEK[0], d:FIVEK[1], type:"run"},
-    {t:swims[0][0], d:swims[0][1] + SWIM_WED_NOTE, type:"swim"},
-    {t:BAYOU[0], d:BAYOU[1], type:"bayou"},
-    {t:CLIMB_WED[0], d:CLIMB_WED[1], type:"climb"},
-  ]});
-
-  // THU: optional 5K → core + neck (before contact) → rugby
-  const thu = [{t:FIVEK_OPT[0], d:FIVEK_OPT[1], type:"run", opt:true}];
-  if (strengthOn) thu.push({t:STRENGTH.core[phase][0], d:STRENGTH.core[phase][1], type:"strength"});
-  thu.push({t:RUGBY_THU[0], d:RUGBY_THU[1], type:"rugby"});
-  thu.push({t:WALK[0], d:WALK[1], type:"walk"});
-  days.push({ day:"Thursday", sessions: thu });
-
-  // FRI: long run (or special) → posterior chain → bayou → social socket
-  const fri = [];
-  if (w === 12) {
-    fri.push({t:"Sprint Tri TT (optional)", d:"Swim 800 yd → Bike 12 mi → Run 3 mi. A benchmark, not a race.\nOr brick: Bike 45 min + Run 20 min.\nNot feeling it? Easy 30 min run and move on.", type:"run"});
-  } else if (w === 16) {
-    fri.push({t:"Easy shakeout: 20 min", d:"WU: 5 min walk\nMS: 10 min @ recovery pace\nCD: 5 min walk\nKeep it very easy — you're tapering.", type:"run"});
-  } else {
-    fri.push({t:runs[1][0], d:runs[1][1] + LONGRUN_NOTE, type:"run"});
+// ── RACE DAY: one plan per marathon, rendered from the target the config gives ──
+const RACE_INFO = {
+  grandmas: { name: "Grandma's Marathon", gateAfter: "Gate 3: put the result in the calculator with the start weather, then set the route in The Switch." },
+  erie:     { name: "Erie Marathon", gateAfter: "Gate 5: submit your fastest qualifier in registration week, then set the route in The Switch." },
+  cim:      { name: "California International Marathon", gateAfter: "The year is done. Whatever the clock says, write down what you would change." },
+};
+function atGoal(st, key) { return raceTarget(st, key) <= sec(st.goalMarathon) + 0.5; }
+function racePlanText(st, key) {
+  const SPLITS = "5 mi {race.split|5} · 10 mi {race.split|10} · half {race.split|half} · 15 mi {race.split|15} · 20 mi {race.split|20} · 23 mi {race.split|23}";
+  if (key === "grandmas" && st.grandmas === "steady") {
+    return "PLAN: a steady first marathon, {race.pace}, for about {race.time}. This is the fallback for a spring that lost training.\n" +
+      "Full sentences possible to mile 20. No mile faster than {race.pace-5}. Walk 20–30 s through each aid station from mile 20. No finishing kick.\n" + SPLITS;
   }
-  if (strengthOn) fri.push({t:STRENGTH.posterior[phase][0], d:STRENGTH.posterior[phase][1], type:"strength"});
-  fri.push({t:BAYOU_FRI[0], d:BAYOU_FRI[1], type:"bayou"});
-  fri.push({t:SOCKET_FRI[0], d:SOCKET_FRI[1], type:"social", opt:true});
-  days.push({ day:"Friday", sessions: fri });
+  if (atGoal(st, key)) {
+    return "PLAN: goal pace, {race.pace}, for {race.time}. Even splits by the course mile markers:\n" + SPLITS + "\n" +
+      "Miles 1–2 no faster than {race.pace+5}. Then lock in.\n" +
+      "Mile-16 rule: if miles 14 to 16 averaged {race.pace+5} or slower, stop chasing. Hold {race.pace+18} and bank the qualifier: from there you can run {race.pace+35} and still finish inside {stdTime}.";
+  }
+  const first = key === "grandmas";
+  return "PLAN: the pace rule. Your target is your fitness index plus " + Math.round(CONFIG.raceMargin[first ? "first" : "second"] * 100) + "%: {race.time}, which is {race.pace}." +
+    (first ? " If both Gate 2 sessions were run at index pace and felt controlled, use plus " + Math.round(CONFIG.raceMargin.earned * 100) + "%: {race2.time}, {race2.pace}." : "") + "\n" +
+    "Mile 1 at {race.pace+10}. Miles 2–5 at {race.pace+5}. Then target pace to mile 20. Halfway no faster than {race.split|half}.\n" + SPLITS + "\n" +
+    "At 20, if you have it, race. If at mile 16–18 you are more than 10 s a mile off target and working to hold it, let the time go: ease back 20–30 s a mile, keep taking gels and finish running.\n" +
+    "Any finish inside {stdTime} is a qualifier and gets submitted.";
+}
+function raceDay(st, key) {
+  const h = CONFIG.heat;
+  return race(RACE_INFO[key].name + ": 26.2 mi", 26.2,
+    racePlanText(st, key) + "\n\n" +
+    "Pace by elapsed time at the mile markers, not the watch: GPS measures a marathon long and its pace flatters you. Auto-lap off; lap by hand at each marker.\n" +
+    "Weather check the evening before: heat number (start temperature + dew point). Under {heat.raceAdjust}: the plan stands. From {heat.raceAdjust} to " + (h.raceOff - 1) +
+    ": add the heat card's percentage from the first mile. {heat.raceOff} or more: no qualifying attempt today. Run the pace rule with the heat added and finish strong.\n" +
+    "Fuel: 60–75 g of carbohydrate an hour, exactly as rehearsed. Nothing new today.\n" +
+    "Afterwards: " + RACE_INFO[key].gateAfter,
+    { marathon: true });
+}
+const REHEARSAL = note => Q("Race rehearsal", 6.6, 2, [free("3 miles at {race.pace}", 3), free("4–5 min rest", 0), rp(1, 1000, "tenK", "then jog")], 1,
+  "Four days out: the last session. Three miles at the pace you will race, then one sharp kilometre." + (note ? "\n" + note : ""));
+const SHAKEOUT = run("Shakeout: 2.5 mi", 2.5, "2.5 miles at {easy!} or slower, with 4 × 20 s strides.\nCollect your number once, then stay off your feet. Lay out kit, pin the number, count the gels, check the forecast and set your target.");
+const TRAVEL = rest("Travel — rest", "No running. Travel, walk the aisle every hour, check in, eat, sleep. Nothing else today.");
 
-  // SAT: long bike first thing (+ transition/brick when scheduled) → open afternoon
-  const sat = [{t:bikes[1][0], d:bikes[1][1] + BIKE_SAT_NOTE, type:"bike"}];
-  if (hasTransRun(w) && !hasBrick(w)) sat.push({t:TRANS[0], d:TRANS[1], type:"run"});
-  sat.push({t:SOCKET_SAT[0], d:SOCKET_SAT[1], type:"social", opt:true});
-  sat.push({t:WALK[0], d:WALK[1], type:"walk"});
-  days.push({ day:"Saturday", sessions: sat });
+// ══════════════════════════════════════════════════════════════════════════════════════════
+// SPRING — lead-in weeks (21 Dec – 31 Jan) and the B.A.A. Level Four plan, weeks 1–20 (1 Feb – 20 Jun).
+// Each week lists Tuesday to Sunday. Monday (rest, swim, strength), the strength days and the climbs are added
+// by the assembler from the week's shape:  A = Saturday marathon-pace long run,  B = Friday tempo and Sunday long run.
+// str gives the strength phase: one word for all four sessions, or one per session; a missing session is skipped.
+// ══════════════════════════════════════════════════════════════════════════════════════════
+const LEGS_BUILD = { core: "build", push: "build", legs: "build", posterior: "build" };
+const UPPER_PEAK = { core: "peak", push: "peak", legs: "build", posterior: "build" };
+const TT_WEEK = { mon: "core", tue: "push", thu: "legs" };           // time trial on Thursday: no posterior chain that week
 
-  // SUN: tennis anchor → sacred climb
-  days.push({ day:"Sunday", sessions:[
-    {t:TENNIS_SUN[0], d:TENNIS_SUN[1], type:"reserve"},
-    {t:CLIMB_SUN[0], d:CLIMB_SUN[1], type:"climb"},
-    {t:WALK[0], d:WALK[1], type:"walk"},
-  ]});
-
-  return days;
+function PREP_WEEKS(st) {
+  const P = (n, o) => Object.assign({ key: "L" + n, name: "Lead-in week " + n, phase: "Fitness paces", color: "prep", block: "prep", race: "grandmas", shape: "A" }, o);
+  return [
+    P(1, { str: "base", strMap: { mon: "core", tue: "posterior", thu: "legs", sat: "push" }, climb: { sun: "long" }, runs: {
+      tue: E(3), wed: E(4), thu: ES(4),
+      fri: rest("Christmas Day — rest", "No running. If you would rather run today, swap it with Saturday's 3 miles."),
+      sat: E(3), sun: L(5, "The first of the Sunday runs. Slower than your weekday pace is right.") } }),
+    P(2, { str: "base", strMap: TT_WEEK, climb: { sun: "long" }, tag: "5K time trial", runs: {
+      tue: ES(3), wed: E(4), thu: TT5K("This first trial replaces a guess with a number. Whatever it says, January's miles and long runs do not change."),
+      fri: rest("New Year's Day — rest", "No running. The trial is in the bank."),
+      sat: E(3), sun: L(6) } }),
+    P(3, { str: { core: "base", push: "base", legs: "build", posterior: "build" }, climb: { wed: "after", sun: "long" }, runs: {
+      tue: E(4), wed: E(4), thu: A(4, 2, "The first running at aerobic pace: two miles of it."), fri: E(3), sat: ES(3), sun: L(7) } }),
+    P(4, { str: { core: "base", push: "base", legs: "build", posterior: "build" }, climb: { sun: "long" }, runs: {
+      tue: E(5), wed: E(4), thu: A(5, 3), fri: E(3), sat: ES(3), sun: L(8) } }),
+    P(5, { str: null, light: true, tag: "Cutback", climb: { sun: "long" }, runs: {
+      tue: E(4), wed: ES(4), thu: E(3), fri: E(3), sat: E(3), sun: L(7) } }),
+    P(6, { str: { core: "base", push: "base", legs: "build" }, strMap: TT_WEEK, climb: { sun: "long" }, tag: "5K time trial", runs: {
+      tue: ES(5), wed: E(4), thu: TT5K("This is the real baseline. February's paces come from it."), fri: E(3), sat: E(4),
+      sun: [L(9), gate("Check before February", "Start B.A.A. week 1 tomorrow only if all three are true:\n1. You ran at least four of the six Sunday long runs, including the 8 and the 9.\n2. At least two weeks reached 25 miles.\n3. Nothing in the last ten days put you in Back off or Stop (see When things go wrong).\n\nIf not: repeat lead-in weeks 5 and 6 in the weeks of 1 and 8 February, run B.A.A. weeks 1 and 2 in the weeks of 15 and 22 February in place of weeks 3 and 4, and rejoin the calendar at week 5 on 1 March. The race date does not move.")] } }),
+  ];
 }
 
-// ── WEEK-SPECIFIC COACHING NOTES ──
-const NOTES = {
-  1: `<strong class="warn">⚠ This is what Jack Daniels calls the foundation-and-injury-prevention phase.</strong> Its only job is steady, easy running that builds the structural resilience to survive harder work later — training to train. Your aerobic engine is in good shape after a summer at altitude; your tendons, your sprinting legs, your swim feel and your cycling legs are not. So the 5Ks are genuinely easy, the long run is moderate, and nothing is hard yet. Matt Fitzgerald's rule applies from day one: easy must be actually easy, or you drift into the moderate rut where you're always a little tired and never quite fit.<br><br><strong class="rugby">🏉 Rugby is the injury risk this week, not the tri work.</strong> First sessions back are when hamstrings go, social or not. The Tuesday and Thursday 5Ks are optional: the bike is Tuesday's work and rugby is Thursday's. The strength segments are the protection: single-leg on Monday, and the posterior chain on Friday, as far from the next rugby session as the week allows.<br><br><strong class="str">💪 Two new things in the strength work.</strong> Thursday's core is now built on Stuart McGill's Big Three — ten-second holds in a descending pyramid, because a back that fails usually isn't weak, its stabilisers fatigue. And it ends with four-way isometric neck work: in professional rugby, weaker neck extension goes with more concussions. Two minutes every Thursday, before you get tackled.<br><br><strong class="bike">🚴 The bike:</strong> Tuesday indoor at the rec centre, before or after class; Saturday's kit out Friday night. Log every ride.`,
+function MAIN_WEEKS(st) {
+  const phaseOf = n => (n <= 3 ? ["B.A.A. prep phase", "prep"] : n <= 9 ? ["Building phase", "build"] : n <= 18 ? ["Marathon-specific phase", "specific"] : ["Taper", "taper"]);
+  const M = (n, o) => Object.assign({ key: "W" + n, name: "B.A.A. week " + n, phase: phaseOf(n)[0], color: phaseOf(n)[1], block: "main", race: "grandmas" }, o);
+  const inRace = st.lottery !== "out";
 
-  2: `<strong class="phase-c">Monday's time trial is the number the whole cycle answers to.</strong> Jack Daniels builds every training pace off one recent all-out effort, not off a watch estimate — and your watch will read you low all autumn because your running is mostly easy and Houston is still hot. Comfortably hard, even effort, same loop, same time of morning. Record time and average heart rate. It stands in for this week's key run, on what should be the freshest legs of the week.<br><br><strong class="phase-c">First transition run Saturday.</strong> Ten minutes straight off the bike. Joe Friel calls transitions the fourth discipline; the concrete-legs feeling is neuromuscular, not fitness. Shuffle through it.<br><br><strong>Swim focus: breathe out.</strong> Paul Newsome's first fix for every triathlete is exhalation. Hold your breath under water and your chest floats, your legs sink, and you get anxious and short of air. Smooth continuous exhale, nose and mouth, on every stroke. That alone improves body position more than any drill.<br><br><strong class="rugby">🏉 Odd bruises, DOMS where running never reaches.</strong> Contact. Normal for a fortnight. A hamstring that stays tight for more than a day is your cue to skip the next optional 5K.<br><br>The watch learns from two runs: Monday's and Friday's. Run Friday like you mean it.`,
+  const cbSat = inRace
+    ? run("Cherry Blossom 5K: 4.5 mi", 4.5, "0.7 mile easy to warm up, the 5K at {easy!} with the last mile no faster than {aerobic}, 0.7 mile easy after. Then 4 × 20 s strides.\n\nNot a time trial: tomorrow's 10 Mile is the one that counts. Do not enter this time in the calculator." +
+        (st.lottery === "pending" ? "\n\nIf the lottery says no: an easy 3 miles with strides at home instead." : ""))
+    : ES(3, "The day before the 10-mile trial. Short and loose.");
+  const tenMile = race(inRace ? "Cherry Blossom 10 Mile: 13 mi" : "10-mile time trial: 13 mi", 13,
+    "WU: 2 miles easy, then 4 × 20 s strides\n" +
+    (inRace
+      ? "RACE: 10 miles, raced. Start at about {eq.10 mile.fit} pace for the distance and squeeze from mile 6. Check your corral: if it is slower than your January 5K suggests, ask the race to move you.\n"
+      : "TRIAL: 10 miles, all-out and even, on a measured flat course or a track. Better still, any certified 10 mile, 15K or half marathon between 20 March and 11 April in its place.\n") +
+    "WD: 1 mile easy\n\n" +
+    "This is Gate 1. Afterwards: put the time and the start weather in the calculator in The Switch, tap Use, then read Gate 1. Your fitness index is worth a 10 mile of about {eq.10 mile.fit} today; the goal needs {eq.10 mile.goal}." +
+    (st.lottery === "pending" ? "\n\nIf the lottery says no, this becomes a solo 10-mile trial at home on the same day. Set Lottery in The Switch when you know." : ""),
+    { parts: { wu: 2, work: 10, wd: 1 }, type: "gate" });
 
-  3: `<strong class="phase-c">The base is building — and this is the week the bike gets skipped.</strong> Joe Friel defines consistency as the least amount of training that still achieves your goal, and his warning is that missed sessions, not missed intensity, are what stop athletes reaching the finish line. In your record, the session that goes missing is always the ride. Tuesday's ride piggybacks on the trip to campus you're already making, before or after class.<br><br>Volume steps up in all three disciplines and everything stays below the top of Zone 2. That's Stephen Seiler's finding about how elite endurance athletes actually train: the vast majority of time genuinely easy, a little very hard, almost nothing in between. On a volume week the discipline is staying out of the middle.<br><br><strong>Swim focus: no dead spots.</strong> The most common age-group fault is over-gliding — reach, pause, sink. Swim Smooth's fix is rhythm: a slightly higher stroke rate with continuous propulsion. Touch-and-go at each 100, and don't let the stroke stall at the front.<br><br><strong class="str">💪 The strength segments are working if</strong> you're recovered from Thursday's rugby by Saturday's ride. If not, keep the four segments and drop the optional 5Ks — the segments are the recovery investment.`,
+  return [
+    M(1, { shape: "A", str: LEGS_BUILD, climb: { wed: "after", sun: "long" }, runs: {
+      tue: E(5), wed: A(6, 4), thu: E(4), fri: ES(5), sat: E(4), sun: L(10, "Ten miles: the first double-figure run.") } }),
+    M(2, { shape: "A", str: LEGS_BUILD, climb: { sun: "long" }, runs: {
+      tue: A(6, 4), wed: E(4), thu: A(6, 4), fri: E(4), sat: ES(5), sun: LA(11, 3) } }),
+    M(3, { shape: "B", str: LEGS_BUILD, climb: { sun: "long" }, runs: {
+      tue: alt(6, 300, 6, "The first workout. Run the paces as written, not faster."), wed: E(4), thu: E(4),
+      fri: hmpReps(8, [ml(2, 2, "hmp", "3 min easy jog between")], "The first tempo work. Controlled: you finish able to run a third rep."),
+      sat: ES(3), sun: L(11) } }),
+    M(4, { shape: "A", str: LEGS_BUILD, climb: { sun: "after" }, runs: {
+      tue: intervals(8, [rp(5, 1000, "tenK", "2 min rest"), rp(5, 200, "fiveK", "30 s rest")]), wed: E(4), thu: E(5), fri: ES(4),
+      sat: mpLong(12, 3, [ml(3, 2, "mp", "2–3 min rest between")], 3, "The first marathon-pace running, and your longest run so far. " + FUEL),
+      sun: E(6) } }),
+    M(5, { shape: "A", str: null, light: true, tag: "Cutback · 5K time trial", climb: { sun: "long" }, runs: {
+      tue: ES(5), wed: E(4), thu: ES(4),
+      fri: TT5K("If there is a certified 10K or half marathon within a week either side, race it in place of this trial: the calculator converts it, and a start line teaches what a solo trial cannot."),
+      sat: E(3), sun: L(9) } }),
+    M(6, { shape: "B", str: LEGS_BUILD, climb: { sun: "long" }, runs: {
+      tue: ES(6), wed: E(4), thu: E(5),
+      fri: hmpReps(9, [ml(2, 2, "hmp", "3 min jog after each"), ml(1, 1, "hm10k")]),
+      sat: ES(3), sun: sim(13, 6, 5, 2, "The first simulation: marathon pace on legs that already have six miles in them.") } }),
+    M(7, { shape: "A", str: LEGS_BUILD, climb: { sun: "after" }, runs: {
+      tue: alt(6, 400, 7), wed: E(5), thu: E(6), fri: ES(4),
+      sat: mpLong(14, 2, [ml(3, 3, "mp", "2–3 min rest between")], 3, FUEL),
+      sun: E(6) } }),
+    M(8, { shape: "B", str: LEGS_BUILD, climb: { sun: "long" }, runs: {
+      tue: intervals(8, [rp(4, 1200, "tenK", "2 min rest"), rp(4, 400, "fiveK", "1 min rest")]), wed: E(4), thu: E(5),
+      fri: hmpReps(9, [ml(1, 4, "hmp", "then 3 min jog"), ml(1, 1, "hm10k")], "Four continuous miles: the rehearsal for next Sunday's 10 Mile.\nGood Friday. If today is a fast day for you, run this on Thursday and Thursday's easy 5 today, and skip the leg strength."),
+      sat: ES(3), sun: L(14, "Easter Sunday. Run it before the morning starts, or on Saturday with Saturday's easy 3 today.") } }),
+    M(9, { shape: "A", str: null, light: true, tag: "Checkpoint · Gate 1", climb: { sun: inRace ? "away" : "after" },
+      banner: st.lottery === "pending" ? "<strong>Lottery pending.</strong> This week shows the Cherry Blossom weekend in Washington. If the lottery says no, set <em>Lottery</em> to Out in The Switch: Saturday becomes an easy 3 and Sunday a 10-mile trial at home." : null,
+      runs: {
+      tue: alt(4, 400, 6, "Half the usual reps: Sunday is the priority."), wed: E(5), thu: ES(4),
+      fri: rest(inRace ? "Travel — rest" : "Rest day", inRace ? "No running. Walk the aisle every hour, drink, and stay off your feet this evening." : "No running. Rest before the trial."),
+      sat: cbSat, sun: tenMile } }),
+    M(10, { shape: "A", str: { core: "peak", push: "peak", legs: "build" }, climb: { wed: "after", sun: "after" }, runs: {
+      tue: [gate("Gate 1: set the switch", "If you have not already: enter Sunday's 10 Mile in the calculator, tap Use, and set Grandma's in The Switch from the Gate 1 table."), E(6, "No workout this week until Saturday. You raced ten miles on Sunday.")],
+      wed: E(5), thu: E(6), fri: ES(4, "If any race soreness is left in these strides, tomorrow is 15 easy miles with no marathon pace."),
+      sat: mpLong(15, 9, [free("2 × (2 miles at {mp}, ½ mile easy)", 5)], 1, "Your longest run yet, six days after a race, so the marathon-pace dose is small. " + FUEL, { wuNote: "" }),
+      sun: E(6) } }),
+    M(11, { shape: "B", str: UPPER_PEAK, climb: { sun: "long" }, runs: {
+      tue: ES(6), wed: E(5), thu: E(5),
+      fri: hmpReps(10, [ml(1, 3, "hmp", "then 3 min jog"), ml(1, 2, "hmp", "then 2 min jog"), ml(1, 1, "tenK")], HEAT_FIRST),
+      sat: ES(4), sun: sim(16, 8, 6, 2) } }),
+    M(12, { shape: "B", str: null, light: true, tag: "Cutback", climb: { sun: "long" }, runs: {
+      tue: ES(6), wed: E(4), thu: E(5),
+      fri: hmpReps(8, [ml(2, 2, "hmp", "3 min jog between")], "The one workout of a cutback week. " + HEAT_FIRST),
+      sat: ES(3), sun: L(12, "Second date for Gate 1: if 4 April gave no valid 10 mile, run it solo today in place of this run (2 miles easy, 10 miles all-out, 1 mile easy) and make Friday an easy 5.") } }),
+    M(13, { shape: "A", str: UPPER_PEAK, climb: { sun: "after" }, runs: {
+      tue: alt(12, 400, 10, HEAT_FIRST), wed: E(5), thu: A(6, 4), fri: ES(5),
+      sat: mpLong(14, 2, [free("10 miles: miles 1–3 at {mp+5}, miles 4–7 at {mp}, miles 8–10 at {mp-5}", 10)], 2,
+        MEASURED + "\n" + HEAT_FIRST + " " + FUEL + "\nRace shoes on from today for every marathon-pace run."),
+      sun: E(8) } }),
+    M(14, { shape: "B", str: UPPER_PEAK, climb: { sun: "long" }, runs: {
+      tue: ES(8), wed: E(5), thu: E(6),
+      fri: tempo(9, 5, HEAT_FIRST),
+      sat: ES(5), sun: sim(17, 9, 6, 2) } }),
+    M(15, { shape: "A", str: null, light: true, tag: "Down week · Gate 2", climb: { sun: "after" }, runs: {
+      tue: ES(6), wed: E(5), thu: E(5), fri: ES(4),
+      sat: mpLong(16, 2, [ml(2, 6, "mp", "5 min jog between")], 2,
+        "Gate 2, first session. " + MEASURED + "\nGoing for goal pace at Grandma's? Run this at {goal.mp}: outdoors at the heat card's pace when the heat number is {g2.outdoorMax} or less, otherwise on a treadmill at the true pace (1% grade, a fan, belt checked).\nPass: the last two miles no more than {g2.fade} a mile slower than the first two, and you finish able to run two more.\n" + FUEL),
+      sun: E(6) } }),
+    M(16, { shape: "B", str: { core: "build", push: "build", posterior: "build" }, climb: { sun: "long" }, runs: {
+      tue: intervals(9, [hmTenK(2), rp(5, 400, "fiveK", "1 min rest")], HEAT_FIRST), wed: E(5), thu: E(5),
+      fri: Q("MP cutdown", 12, 2, [free("8 miles: 2 at {mp+10}, 2 at {mp+5}, 2 at {mp}, 2 at {mp-5}", 8)], 2, MEASURED + " " + HEAT_FIRST),
+      sat: ES(4), sun: L(18.5, "All easy. The B.A.A. runs this one at aerobic pace; for a first time at the distance, easy is enough.") } }),
+    M(17, { shape: "B", str: { core: "build", push: "build", posterior: "build" }, climb: { sun: "long" }, runs: {
+      tue: ES(8), wed: E(5), thu: E(5),
+      fri: tempo(8, 4, "Shorter than the B.A.A.'s six miles: Sunday's 20 is the week's priority. " + HEAT_FIRST),
+      sat: ES(4), sun: sim(20, 10, 8, 2, "The longest run of the block, 20 days out. By effort in the heat: it is not a gate.") } }),
+    M(18, { shape: "A", str: { core: "base", push: "base", legs: "base" }, tag: "Dress rehearsal · Gate 2", climb: {}, runs: {
+      tue: ES(5), wed: intervals(7, [hmTenK(2)], "Two sets, moved to Wednesday: Sunday's 20 needs two clear days. " + HEAT_FIRST, 1),
+      thu: E(5), fri: ES(4),
+      sat: mpLong(13, 2, [free("9 miles at {mp}, the first 2 at {mp+5}", 9)], 2,
+        "Dress rehearsal, 14 days out, and Gate 2's second session. Race shoes, race kit, race breakfast three hours before, race gels at race intervals, drinking from cups.\nGoing for goal pace at Grandma's? Run it at {goal.mp}, outdoors when the heat number is {g2.outdoorMax} or less, otherwise on a treadmill at the true pace. Pass as on 15 May.\nWrite down anything that went wrong and fix it this week."),
+      sun: rest("Rest day", "Off. The work is done; from here the plan gets lighter every day.") } }),
+    M(19, { shape: "A", str: null, light: true, climb: { wed: "taper", sun: "taper" }, runs: {
+      tue: intervals(8, [rp(5, 1000, "tenK", "2 min rest"), rp(5, 200, "fiveK", "30 s rest")], "Eleven days out. By effort: do not chase pace in the heat this close to the race."),
+      wed: E(4), thu: E(3),
+      fri: hmpReps(8, [free("2 miles at {hmp}, 1 mile easy, 2 miles at {hmp}", 5)], "Eight days out. By effort in the heat.", 1),
+      sat: E(3), sun: E(8, "Six days out. Easy, early, done.") } }),
+    M(20, { shape: "A", str: null, tag: "Race week", swim: SWIM_SHORT, climb: { wed: "taper", sun: "recover" }, runs: {
+      tue: REHEARSAL(), wed: E(4), thu: TRAVEL, fri: SHAKEOUT, sat: raceDay(st, "grandmas"),
+      sun: rest("The day after", "Walk for 20–30 minutes. Eat. Travel home. Gate 3: set the route in The Switch.") } }),
+  ];
+}
 
-  4: `<strong style="color:#60a5fa">♻ Recovery week. Strength is off.</strong> Friel's line: a diet of high-stress training without the counterbalance of rest leads only to problems, not performance. Daniels goes further — hold a training level for about four weeks before adding to it, because adding stress before the body has adapted is how injuries happen. This week is that pause. Volume drops; the body catches up.<br><br>Two new things arrive anyway: fartlek bursts on the run and hill climbs on the bike. Both short. A preview of the build phase, not a demand.<br><br><strong>Body check.</strong> Three weeks of the new rhythm is enough to surface what's going to be a problem: shins, Achilles, and now hamstrings and adductors from rugby. Anything sore after a night's sleep is a flag. The Tuesday and Thursday 5Ks are already optional; make Wednesday's a 2-miler too if you need to.<br><br>Climbing and tennis don't deload; keep them easy and they sit fine inside a recovery week. Sit on the mat. The semester is warming up; get ahead of it this week.`,
+// ══════════════════════════════════════════════════════════════════════════════════════════
+// AFTER GRANDMA'S — 24 weeks, 21 Jun to 5 Dec. Which weeks appear depends on the route (see routeOf).
+// R  recovery after a marathon (3 weeks)          S  summer base for CIM (weeks 4–12)
+// E  Erie block (weeks 4–12)                      C  CIM-specific block (weeks 13–24)
+// F  CIM as a third marathon, after Erie (16–24)  M  maintenance, a four-week cycle
+// ══════════════════════════════════════════════════════════════════════════════════════════
+const SUMMER_HEAT = "Summer rules: start in the dark, run by effort, and take the heat card's pace for anything faster than easy.";
 
-  5: `<strong class="phase-c">Last big base week.</strong> Speed intervals in the swim, five hill reps on the bike, a longer fartlek. Small doses of intensity on top of the base. Daniels' principle that every session has a purpose applies: these teach your body what hard feels like before the build phase asks for it in sustained blocks. Wednesday's 5K can move to easy-to-moderate from here, on mornings the legs have shrugged off Tuesday's bike.<br><br><strong class="rugby">🏉 Rugby should feel normal by now.</strong> Bruising settled, hamstrings adapted, Friday's long run not dragged down by Thursday night. If that's true, the optional 5Ks can come back on the weeks you feel like them. If not, keep skipping them — there's no shame in it.<br><br><strong class="str">💪 The floor-to-stand in Monday's segment isn't a warm-up.</strong> Claudio Araújo's sitting-rising test — getting down to the floor and back up with as little support as possible — predicts mortality in middle age independently of aerobic fitness, several-fold between the worst and best scorers. You're decades from the age it starts to matter, which is exactly when to make it automatic. Five reps, every Monday, for the rest of your life.<br><br><strong class="bike">🚴 Five Saturday rides in the log</strong> is what a base phase looks like. If they're there, you'll feel it next week. If not, fix the prep, not the plan.`,
+// ── Recovery: the three weeks after a raced marathon. tag is "R" after Grandma's, "RE" after Erie. ──
+function RECOVERY(tag, after) {
+  const R = (n, o) => Object.assign({ key: tag + n, name: "Recovery week " + n, phase: "After " + after, color: "recovery", block: "main", race: null, shape: "A", light: true }, o);
+  const walk = rest("Walk: 20–30 min", "Walking only. No running until Friday, however good you feel. The damage from a marathon is deeper than the soreness.");
+  return [
+    R(1, { str: null, climb: { wed: "recover", sun: "recover" },
+      mon: [walk], runs: {
+      tue: walk, wed: walk, thu: SWIM_AFTER,
+      fri: E(3, "The first run back. Flat, soft if you can, and slower than easy."),
+      sat: rest("Rest day", "Nothing planned."), sun: E(3) } }),
+    R(2, { str: { core: "base", push: "base" }, climb: { wed: "recover", sun: "recover" }, runs: {
+      tue: E(3), wed: E(4), thu: rest("Rest day", "Nothing planned."), fri: E(4), sat: E(3), sun: E(5) } }),
+    R(3, { str: "base", climb: { sun: "long" }, runs: {
+      tue: E(5), wed: E(5), thu: ES(4, "The first strides since the race."), fri: rest("Rest day", "Nothing planned."), sat: ES(6), sun: L(10) } }),
+  ];
+}
 
-  6: `<strong class="phase-c">Base phase finale.</strong> Hill climbs peak, the transition run returns. The last purely aerobic week.<br><br><strong>Take stock — from the sessions, not the watch.</strong> Fitzgerald's model of endurance says perception of effort limits you as much as physiology does, so the honest fitness test is how the same session feels. How does Friday's run feel against week 1? How do the last twenty minutes of Thursday rugby feel? How does Wednesday's 5K feel the morning after Tuesday's bike? Those are the numbers.<br><br><strong>Where this plan sits against the longevity literature.</strong> Peter Attia's four pillars are aerobic efficiency, peak aerobic output, strength, and stability. Your 5Ks, long run and Saturday ride are the first; Monday's run, Tuesday's bike and rugby are the second; the four segments are the third; the single-leg work, floor-to-stand and neck work are the fourth, along with the hanging you do on the wall. You aren't training for a race. You're training for the version of you that's still on the wall at eighty.<br><br>Body composition shows in how shirts fit before the scale moves. Weigh in weekly anyway — a trend needs a line.`,
+// ── Maintenance: after a qualifier, or when the racing year is over. ──
+function MAINT(n) {
+  const i = ((n - 1) % 4) + 1;
+  const base = { key: "M" + i, name: "Maintenance week", phase: "Holding fitness", color: "maintain", block: "main", race: null, shape: "A" };
+  const weeks = {
+    1: { str: "build", climb: { sun: "long" }, runs: { tue: fartlek(6, 8), wed: E(5), thu: A(5, 3), fri: E(3), sat: ES(3), sun: L(10) } },
+    2: { str: "build", climb: { sun: "long" }, runs: { tue: fartlek(6, 8), wed: E(5), thu: A(6, 4), fri: E(3), sat: ES(4), sun: L(11) } },
+    3: { str: "build", climb: { sun: "long" }, runs: { tue: fartlek(7, 10), wed: E(5), thu: A(6, 4), fri: E(4), sat: ES(4), sun: L(12) } },
+    4: { str: null, light: true, tag: "Easy week", climb: { sun: "long" }, runs: { tue: ES(5), wed: E(4), thu: E(4), fri: E(3), sat: ES(3), sun: L(9) } },
+  };
+  return Object.assign(base, weeks[i]);
+}
+const maintFrom = (start, count) => Array.from({ length: count }, (_, k) => MAINT(start + k));
 
-  7: `<strong style="color:#f59e0b">BUILD PHASE — this is where it gets uncomfortable.</strong> Swim intervals near max, five-minute hill climbs, structured run intervals. Daniels' interval prescription rests on two facts: it takes about two minutes to reach VO₂max and you can hold it for roughly eleven, so three-to-five-minute reps are the sweet spot. Tuesday's climbs are exactly that. They should hurt. Seiler's polarised model only works if the hard is genuinely hard — because the easy has been genuinely easy.<br><br><strong class="rugby">🏉 Build intensity plus rugby is the highest weekly stress so far.</strong> Monday's intervals and Tuesday's hill climbs land back to back; Wednesday absorbs them, and Thursday's rugby comes on legs that have had a day to settle. If the week has you flat by Thursday, it's social rugby — it can be a lighter night. Recovery week is seven days away — arrive intact.<br><br><strong class="str">💪 Hamstring eccentrics arrive on Friday.</strong> The default is hamstring walkouts, because they need nothing but floor. When you can hook your heels under something solid, or someone can hold your ankles, do Nordic curls instead: prevention programmes that include them roughly halve hamstring injury rates across thousands of players, though the exercise's isolated effect is contested. Walkouts have far thinner evidence; they're the anywhere version, not an equivalent. Either way, low dose and slow. Expect a sore fortnight; Friday gives the soreness nearly a week to settle before the next rugby session. Don't quit.`,
+// ── Summer base: weeks 4–12 on the CIM route. Mostly easy running in the heat; one light session, one aerobic run. ──
+function BASE_WEEKS() {
+  const S = (n, o) => Object.assign({ key: "S" + n, name: "Summer week " + n, phase: "Base for CIM", color: "base", block: "main", race: "cim", shape: "A", str: "build" }, o);
+  return {
+    4: S(4, { str: "base", climb: { sun: "long" }, runs: { tue: ES(5), wed: E(5), thu: E(6), fri: E(5), sat: ES(5), sun: L(12, SUMMER_HEAT) } }),
+    5: S(5, { climb: { sun: "long" }, runs: { tue: fartlek(6, 8, "The first faster running since the marathon."), wed: E(5), thu: E(6), fri: E(5), sat: ES(5), sun: L(13, SUMMER_HEAT) } }),
+    6: S(6, { climb: { sun: "long" }, runs: { tue: fartlek(7, 10), wed: E(5), thu: A(6, 4), fri: E(6), sat: ES(5), sun: L(14, SUMMER_HEAT) } }),
+    7: S(7, { climb: { sun: "long" }, runs: { tue: intervals(8, [rp(5, 1000, "tenK", "2 min rest")], SUMMER_HEAT, 3), wed: E(6), thu: A(6, 4), fri: E(6), sat: ES(5), sun: L(15, SUMMER_HEAT) } }),
+    8: S(8, { climb: { sun: "long" }, runs: { tue: alt(8, 400, 8, SUMMER_HEAT), wed: E(6), thu: A(7, 5), fri: E(6), sat: ES(5), sun: L(16, SUMMER_HEAT) } }),
+    9: S(9, { str: null, light: true, tag: "Cutback", climb: { sun: "long" }, runs: { tue: ES(6), wed: E(5), thu: E(5), fri: E(4), sat: ES(4), sun: L(12) } }),
+    10: S(10, { climb: { sun: "long" }, runs: { tue: intervals(8, [rp(6, 1000, "tenK", "2 min rest")], SUMMER_HEAT), wed: E(5), thu: A(6, 4), fri: E(6), sat: ES(5), sun: L(16, SUMMER_HEAT) } }),
+    11: S(11, { climb: { sun: "long" }, runs: { tue: alt(10, 400, 9, SUMMER_HEAT), wed: E(6), thu: A(7, 5), fri: E(6), sat: ES(5), sun: L(17, SUMMER_HEAT) } }),
+    12: S(12, { str: null, light: true, tag: "Cutback · 5K time trial", climb: { sun: "long" }, runs: {
+      tue: ES(6), wed: E(5), thu: E(4),
+      fri: TT5K("Enter the weather with the time: in September heat the calculator takes the heat off before it sets your index. Treat the result as rough; the half marathon on 31 October is the clean reading."),
+      sat: E(4), sun: L(14) } }),
+  };
+}
 
-  8: `<strong style="color:#60a5fa">♻ Recovery week — the most important one. Strength is off.</strong> This sits between the first build block and the hardest stretch of the plan.<br><br><strong>Honest self-assessment.</strong> Shins, Achilles, knees after eight weeks of running; hamstrings, groin, shoulders after eight weeks of rugby. Anything that persists through a night's sleep is a flag. You know your own signals — resting heart rate creeping up, restless sleep, motivation dipping — and Fitzgerald's description of the rut is precisely that: always a little tired and not knowing it.<br><br><strong>Sleep is the only recovery tool that isn't marginal.</strong> Attia's line is that if someone sleeps four hours a night, nothing else you fix will matter. Everything else — foam rolling, cold, compression — is noise by comparison. Eight hours. The PhD will always offer a reason not to; this is the week to refuse it.<br><br><strong>Climbing this week is actual chilling.</strong> Easy problems, long rests, the whole podcast episode. Midterms are probably here. Let the mat be where your brain goes quiet.`,
+// ── A second marathon block: weeks 4–12 of the twelve after a raced marathon. Used for Erie, and for CIM after Erie. ──
+// Recover, retouch, re-taper: it does not rebuild fitness, it carries it to the start line.
+function SECOND_BLOCK(st, key) {
+  const erie = key === "erie";
+  const pre = erie ? "E" : "F", off = erie ? 0 : 12;
+  const name = n => (erie ? "Erie week " : "CIM week ") + (n + off);
+  const B = (n, o) => Object.assign({ key: pre + (n + off), name: name(n), phase: erie ? "Erie block" : "CIM, third marathon", color: n >= 10 ? "taper" : "specific", block: "main", race: key }, o);
+  const hot = erie ? "\n" + SUMMER_HEAT : "";
+  const gateSession = erie
+    ? "Gate 4 evidence. Run the marathon-pace miles at true goal pace, {goal.mp}: outdoors only when the heat number is {g2.outdoorMax} or less, otherwise on a treadmill (1% grade, a fan, belt checked). The last two miles no slower than the first two, give or take {g2.fade} a mile."
+    : "This is the pace check for CIM on this route. Run it at {race.pace}. The last two miles no more than {g2.fade} a mile slower than the first two, and able to run two more: the target stands. If not, put the pace you held into the calculator as a marathon pace and tap Use.";
+  return {
+    4: B(4, { shape: "A", str: "base", climb: { sun: "long" }, runs: {
+      tue: ES(5), wed: E(5), thu: fartlek(6, 8, "The first faster running since the marathon, 26 days on." + hot), fri: E(4), sat: ES(3),
+      sun: [L(13, hot.trim())].concat(erie ? [gate("Health check: does Erie stay?", "Erie stays only if all four are true today:\n1. Recovery week 3 and this week were run to within 10% of the page's miles.\n2. No pain that is sharp, sits in one spot or changes your stride, during or after any run.\n3. Today's 13 felt like a normal easy run for the heat.\n4. Morning resting heart rate is within 5 beats of your May average.\n\nIf not: set the route to CIM in The Switch. Nothing is lost; CIM is the better race for you.")] : []) } }),
+    5: B(5, { shape: "B", str: "build", climb: { sun: "long" }, runs: {
+      tue: intervals(8, [rp(5, 1000, "tenK", "2 min rest")], hot.trim(), 3), wed: E(5), thu: E(5),
+      fri: hmpReps(8, [ml(2, 2, "hmp", "3 min jog between")], hot.trim()), sat: ES(3), sun: L(14, hot.trim()) } }),
+    6: B(6, { shape: "B", str: "build", climb: { sun: "long" }, runs: {
+      tue: ES(6), wed: E(5), thu: E(5),
+      fri: hmpReps(9, [ml(1, 3, "hmp", "then 3 min jog"), ml(1, 2, "hmp")], hot.trim()), sat: ES(4),
+      sun: sim(15, 9, 4, 2) } }),
+    7: B(7, { shape: "A", str: "build", climb: { sun: "after" }, runs: {
+      tue: intervals(7, [rp(4, 1000, "tenK", "2 min rest")], hot.trim(), 2.5), wed: E(5), thu: E(5), fri: ES(4),
+      sat: mpLong(16, 2, [ml(2, 6, "mp", "5 min jog between")], 2, gateSession + "\n" + MEASURED + " " + FUEL),
+      sun: E(8) } }),
+    8: B(8, { shape: "B", str: "build", climb: { sun: "long" }, runs: {
+      tue: ES(6), wed: E(5), thu: E(5), fri: tempo(8, 4, hot.trim()), sat: ES(4),
+      sun: [sim(17, 8, 7, 2, erie ? "Outdoors by effort is fine. A session cut short under the heat card counts as done." : "")].concat(erie ? [gate("Gate 4: does Erie stay?", "Four weeks out. Erie stays only if all three hold:\n1. In at least four of the five weeks since 12 July you ran 90% of the page's miles. A run cut short under the heat card counts as done; a wedding week counts at its reduced figure.\n2. No injury has stopped you running for three days or more since 12 July, and nothing is in Back off today.\n3. Both key sessions were completed (Saturday 7 August and today), and one of them had its marathon-pace miles at true goal pace, indoors if need be, with the last two miles no more than {g2.fade} a mile slower than the first two.\n\nMiss any one: set the route to \"Erie called off\" in The Switch. Next week becomes an easy week and you join the CIM route. You have lost nothing.")] : []) } }),
+    9: B(9, { shape: "B", str: "base", climb: { sun: "long" }, runs: {
+      tue: alt(6, 400, 7, erie ? SUMMER_HEAT : null), wed: E(5), thu: E(5), fri: tempo(9, 5, hot.trim()), sat: ES(4),
+      sun: L(18.5, "All easy, 21 days out. No marathon pace today." + (erie ? " Start in the dark." : "")) } }),
+    10: B(10, { shape: "A", str: { core: "base", push: "base", legs: "base" }, climb: {}, runs: {
+      tue: ES(5), wed: intervals(7, [hmTenK(2)], "Two sets. " + hot.trim(), 1), thu: E(5), fri: ES(4),
+      sat: mpLong(13, 2, [erie ? ml(2, 4, "mp", "3 min jog between") : free("9 miles at {mp}, the first 2 at {mp+5}", 9)], erie ? 3 : 2,
+        "Dress rehearsal, 15 days out: race shoes, race kit, race breakfast, race gels." + (erie ? " When the heat number is {heat.mpIndoors} or more, run the marathon-pace miles first or indoors." : "") +
+        (erie ? "" : "\n" + gateSession)),
+      sun: rest("Rest day", "Off. From here the plan gets lighter every day.") } }),
+    11: B(11, { shape: "A", str: null, light: true, climb: { wed: "taper", sun: "taper" }, runs: {
+      tue: intervals(8, [rp(5, 1000, "tenK", "2 min rest"), rp(5, 200, "fiveK", "30 s rest")], "Twelve days out. By effort." ),
+      wed: E(4), thu: E(3, erie ? null : "Thanksgiving. Three easy miles before the table."),
+      fri: hmpReps(8, [free("2 miles at {hmp}, 1 mile easy, 2 miles at {hmp}", 5)], "Nine days out. By effort.", 1),
+      sat: E(3), sun: E(8, "Seven days out. Easy, early, done.") } }),
+    12: B(12, { shape: "A", str: null, tag: "Race week", swim: SWIM_SHORT, climb: { wed: "taper", sun: "raceday" }, runs: {
+      tue: ES(4), wed: REHEARSAL(), thu: E(3), fri: TRAVEL, sat: SHAKEOUT, sun: raceDay(st, key) } }),
+  };
+}
 
-  9: `<strong style="color:#f59e0b">Hardest week of the build phase — and your second time trial.</strong> Monday: same loop, same start, same conditions as week 2. Faster at the same heart rate, or the same time at a lower one, means the block is working regardless of what the watch says. It stands in for this week's run intervals.<br><br>Everything else steps up: threshold swimming, three long hill climbs, the longest Friday run yet.<br><br><strong>Triage if the semester demands it.</strong> Friel's definition of consistency — the least training that achieves the goal — means knowing which sessions are the goal. Here: the time trial, Friday's long run, Saturday's ride, in that order. Rugby is fixed. The 5Ks, even a strength segment, go before those three.<br><br><strong class="bike">🚴 Saturday is big.</strong> Long ride first thing, free afternoon after. Space it, eat between. It's the week's biggest aerobic deposit and the easiest to rationalise away after a hard week. Kit's ready Friday night. Go.`,
+// ── CIM-specific block: B.A.A. weeks 9–20 again, for a Sunday race, with the half marathon on 31 October. ──
+function CIM_WEEKS(st) {
+  const C = (n, o) => Object.assign({ key: "C" + n, name: "CIM week " + n, phase: n >= 22 ? "Taper" : "Marathon-specific phase", color: n >= 22 ? "taper" : "specific", block: "main", race: "cim" }, o);
+  return [
+    C(13, { shape: "B", str: "build", climb: { sun: "long" }, runs: {
+      tue: alt(8, 400, 8, HILL_NOTE), wed: E(5), thu: E(6),
+      fri: hmpReps(10, [ml(3, 2, "hmp", "3 min jog between")], HEAT_FIRST), sat: ES(4), sun: L(15) } }),
+    C(14, { shape: "A", str: "build", climb: { sun: "after" }, runs: {
+      tue: intervals(8.5, [rp(6, 1200, "tenK", "2 min 30 s rest")], HEAT_FIRST), wed: E(5), thu: E(6), fri: ES(5),
+      sat: mpLong(16, 3, [free("3 × (3 miles at {mp}, ½ mile easy)", 10.5)], 2.5, MEASURED + " " + FUEL),
+      sun: E(9) } }),
+    C(15, { shape: "B", str: "build", climb: { sun: "long" }, runs: {
+      tue: ES(7), wed: E(5), thu: E(6),
+      fri: hmpReps(10, [ml(1, 3, "hmp", "then 3 min jog"), ml(1, 2, "hmp", "then 2 min jog"), ml(1, 1, "tenK")]), sat: ES(5),
+      sun: sim(18, 9, 7, 2, "CIM rolls for the first half: run this on rolling ground if you can find any.") } }),
+    C(16, { shape: "B", str: null, light: true, tag: "Cutback", climb: { sun: "long" }, runs: {
+      tue: ES(6), wed: E(5), thu: E(5), fri: hmpReps(8, [ml(2, 2, "hmp", "3 min jog between")]), sat: ES(4), sun: L(12) } }),
+    C(17, { shape: "A", str: UPPER_PEAK, climb: { sun: "after" }, runs: {
+      tue: Q("Alternations", 10, 2, [al(3, 800, "hmp", "60 s", "mp", "2 min"), al(6, 400, "tenK", "45 s", "mp", "90 s")], 2, HILL_NOTE), wed: E(6), thu: A(6, 4), fri: ES(5),
+      sat: mpLong(16, 2, [ml(2, 6, "mp", "5 min jog between")], 2, MEASURED + " " + FUEL + "\nThe last two miles no more than {g2.fade} a mile slower than the first two: the same test as in May, in weather that can finally measure it."),
+      sun: E(9) } }),
+    C(18, { shape: "B", str: UPPER_PEAK, climb: { sun: "long" }, runs: {
+      tue: intervals(9, [ml(5, 1, "tenK", "3 min rest")]), wed: E(6), thu: E(6), fri: tempo(9, 5), sat: ES(5), sun: L(19) } }),
+    C(19, { shape: "A", str: null, light: true, tag: "Half marathon · Gate 6", climb: { sun: "after" }, runs: {
+      tue: alt(6, 400, 7, HILL_NOTE), wed: E(6), thu: ES(5), fri: E(4), sat: run("Easy run + strides: 3 mi", 3, "3 miles at {easy!} or slower, then 4 × 20 s strides."),
+      sun: race("Half marathon: 16.1 mi", 16.1,
+        "WU: 2 miles easy, then 4 × 20 s strides\nRACE: 13.1 miles, raced. Enter a real one if you can; solo on a measured course if you cannot. Start at about {hmp} and squeeze from mile 9.\nWD: 1 mile easy\n\n" +
+        "This is Gate 6, five weeks out. Afterwards: put the time and the start weather in the calculator, tap Use, and read Gate 6. The goal needs a half of about {eq.Half marathon.goal}; {g6.bq} or faster puts CIM at goal pace.\nNo valid half today? Run it by Sunday 7 November at the latest.",
+        { parts: { wu: 2, work: 13.1, wd: 1 }, type: "gate" }) } }),
+    C(20, { shape: "B", str: UPPER_PEAK, climb: { wed: "after", sun: "long" }, strMap: { mon: "core", thu: "push", fri: "legs" }, runs: {
+      tue: [gate("Gate 6: set your CIM pace", "If you have not already: enter Sunday's half in the calculator and tap Use. The CIM target in race week comes from it."), E(6, "No workout until Friday. You raced a half on Sunday.")],
+      wed: E(6), thu: ES(6),
+      fri: Q("MP run", 10, 2, [ml(1, 6, "mp", "continuous")], 2, MEASURED), sat: E(5), sun: L(20, "Twenty-eight days out.") } }),
+    C(21, { shape: "B", str: { core: "build", push: "build", posterior: "build" }, climb: { sun: "long" }, runs: {
+      tue: ES(8), wed: E(6), thu: E(6), fri: tempo(9, 5), sat: ES(4),
+      sun: sim(21, 10, 9, 2, "The longest run of the year, 21 days out. Rolling ground if you can.") } }),
+    C(22, { shape: "A", str: { core: "base", push: "base", legs: "base" }, tag: "Dress rehearsal", climb: {}, runs: {
+      tue: ES(5), wed: intervals(7, [hmTenK(2)], "Two sets, on Wednesday: Sunday's 21 needs two clear days.", 1), thu: E(5), fri: ES(4),
+      sat: mpLong(13, 2, [free("9 miles at {race.pace}, the first 2 at {race.pace+5}", 9)], 2,
+        "Dress rehearsal, 15 days out, at the pace you will race: race shoes, race kit, race breakfast, race gels, drinking from cups.\nThis confirms Gate 6. The last two miles no more than {g2.fade} a mile slower than the first two, and able to run two more: the target stands. If not, put the pace you held into the calculator as a marathon pace and tap Use."),
+      sun: rest("Rest day", "Off. From here the plan gets lighter every day.") } }),
+    C(23, { shape: "A", str: null, light: true, climb: { wed: "taper", sun: "taper" }, runs: {
+      tue: intervals(8, [rp(5, 1000, "tenK", "2 min rest"), rp(5, 200, "fiveK", "30 s rest")], "Twelve days out."),
+      wed: E(4), thu: E(3, "Thanksgiving. Three easy miles before the table."),
+      fri: hmpReps(8, [free("2 miles at {hmp}, 1 mile easy, 2 miles at {hmp}", 5)], "Nine days out.", 1),
+      sat: E(3), sun: E(8, "Seven days out. Easy, early, done.") } }),
+    C(24, { shape: "A", str: null, tag: "Race week", swim: SWIM_SHORT, climb: { wed: "taper", sun: "raceday" }, runs: {
+      tue: ES(4), wed: REHEARSAL(), thu: E(3), fri: TRAVEL, sat: SHAKEOUT, sun: raceDay(st, "cim") } }),
+  ];
+}
 
-  10: `<strong style="color:#f59e0b">Brick day.</strong> Saturday: an hour on the bike straight into twenty minutes of running, no break. Friel calls transitions the fourth discipline for a reason — the first five minutes will feel terrible, heavy legs and a spiking heart rate, and that is precisely the adaptation you're training. It settles by minute eight.<br><br><strong>Run intervals evolve.</strong> Monday shifts from short bursts to minute-long efforts. Daniels' point about interval work: short reps with short recoveries still reach VO₂max because you start the next one before you've dropped far; longer reps simply spend more time there. Very hard but controlled. Not finishing the last two at the prescribed effort is information, not failure.<br><br><strong class="rugby">🏉 Rugby legs and brick legs are different kinds of tired.</strong> Thursday's session, Friday's long run, Saturday's brick — a lot of leg in three days. Keep Friday genuinely moderate; don't chase it because you feel good.<br><br>The brick starts with the bike. There is no version where the bike gets skipped.`,
+// ── Routes ──
+function SUMMER_WEEKS(st, r) {
+  const rec = RECOVERY("R", "Grandma's");
+  if (r.summer === "maintain") return rec.concat(maintFrom(1, 9));
+  if (r.summer === "base") { const b = BASE_WEEKS(); return rec.concat([4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => b[n])); }
+  const e = SECOND_BLOCK(st, "erie");
+  if (r.summer === "erieExit") { const b = BASE_WEEKS(); return rec.concat([4, 5, 6, 7, 8].map(n => e[n]), [9, 10, 11, 12].map(n => b[n])); }
+  return rec.concat([4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => e[n]));
+}
+function AUTUMN_WEEKS(st, r) {
+  if (r.autumn === "cim") return CIM_WEEKS(st);
+  if (r.autumn === "maintain") return maintFrom(r.summer === "maintain" ? 2 : 1, 12);
+  const rec = RECOVERY("RE", "Erie").map((w, i) => Object.assign(w, { name: "Recovery week " + (i + 1) }));
+  if (r.autumn === "afterErieStop") return rec.concat(maintFrom(1, 9));
+  const f = SECOND_BLOCK(st, "cim");
+  return rec.concat([4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => f[n]));
+}
 
-  11: `<strong style="color:#f59e0b">Build phase summit.</strong> Longest ride yet, longest run yet, four long hill climbs, ten minute-long run intervals. The swim is sneakily harder — rest intervals shrink, same yardage, less recovery.<br><br><strong>You will feel flat this week, and that is different from being in the rut.</strong> Flat after a deliberately hard block with a recovery week seven days away is the plan working. Fitzgerald's rut is flat every week with no rest in sight. Don't skip sessions — take the optional 5Ks off the table, keep Wednesday's easy, and get through it. The adaptation lands during next week's rest, not during this one.<br><br><strong class="rugby">🏉 If HARC has fixtures now,</strong> a match is a hard session and replaces Saturday's ride that week — don't do both. If it lands on a Sunday, the morning tennis gives way and the evening climb becomes a gentle one — a match is the one thing that outranks an anchor.<br><br>If you feel worse than flat — genuinely run down, sleeping badly, losing the will — that's overreaching, and next week's recovery is sacred.`,
+// ══════════════════════════════════════════════════════════════════════════════════════════
+// CARD TEXT — the rules. Every time and pace is a token filled from CONFIG.
+// ══════════════════════════════════════════════════════════════════════════════════════════
+const STAND_HTML =
+  `Your fitness index is <strong>{fitTime}</strong>: about a {eq.5K.fit} 5K. The goal, {goalTime}, needs about a {eq.5K.goal} 5K, a {eq.10 mile.goal} 10 mile, and legs with a year of 50-mile weeks in them. You are starting from 16 miles a week and a longest run of 4.<br><br>` +
+  `On today's evidence {goalTime} this year is a long shot: unlikely at Grandma's, and an outside chance at CIM. The likeliest 2027 is a first marathon between three hours ten and three and a half hours in June, a second near three hours in December, and no qualifier yet. From where you start that would be an excellent year, and it is what puts {goalTime} within honest reach in 2028. The plan is built to give you that year, and to spot early if you are the exception.<br><br>` +
+  `The January 5Ks decide which. By 28 January: <strong>{outlook.live}</strong> or faster and {goalTime} is live this year, most likely at CIM. To <strong>{outlook.possible}</strong>, CIM is an outside chance and a time inside {stdTime} is realistic. To <strong>{outlook.long}</strong>, this is the year you break three hours. Slower than that, it is about a strong first marathon. These are a coach's estimates, not measurements.<br><br>` +
+  `The likeliest thing to wreck the year is not fitness. It is a shin, an Achilles or a knee between February and April, from tripling your mileage. The plan cuts miles before it risks that. So should you.`;
 
-  12: `<strong style="color:#60a5fa">♻ Recovery week — pre-peak reset. Strength is off.</strong> Volume drops sharply. Friday's sprint tri time trial is optional — a benchmark, not a race; a brick or an easy run is fine. Saturday is a twenty-minute spin.<br><br><strong>The most strategically important recovery week.</strong> The peak phase is the most demanding block; arrive under-recovered and you plateau instead of peak. Minimum effective dose applies to recovery too — the least training that keeps the adaptation is the right amount this week. Sleep. Eat properly: you're leaner than you were in spring and about to add load; a deficit now costs muscle, not fat.<br><br><strong>Something useful to do with a recovery-week swim:</strong> Swim Smooth's stroke-rate ramp test — a series of easy 50s at a gradually increasing stroke rate, noting effort and time — finds your own rhythm sweet spot. There's no magic number; most triathletes find theirs is higher than they think.<br><br>Thanksgiving is probably on the horizon and the peak phase runs into it. Plan the travel week now.`,
+const GATES_HTML =
+  `<strong>Entering a result.</strong> Every time trial and race goes into the calculator above: distance, time, and the air temperature and dew point at the start. It takes the heat off first, then shows what the result is worth as a marathon. Tap Use and that becomes your fitness index; every pace on the page follows. Keep the faster of your last two valid results; after a break of eight days or more, the latest one only. A marathon run steady is not a benchmark. The index does not move between results: not after a good workout, not by feel.<br><br>` +
 
-  13: `<strong style="color:#ef4444">PEAK PHASE — the character of training changes.</strong> Intervals are gone; sustained tempo replaces them. Daniels calls threshold pace comfortably hard — about the pace you could race for an hour — and its purpose is teaching the body to clear lactate as fast as it makes it. Monday's tempo run is also the best data the watch will get all cycle. Friel's specificity principle applies now: economy develops at the pace you actually train, so hold the prescribed effort rather than drifting faster.<br><br>Saturday's ride jumps to the longest yet.<br><br><strong class="warn">⚠ This is likely Thanksgiving week if you started in early September.</strong> The plan bends: protect one long session, the ride or the run, and treat everything else as optional. The club will probably go quiet — recover, don't make up sessions. Come back to the plan next week, not to the guilt.<br><br><strong>Normal-week hierarchy:</strong> Friday's long run and Saturday's ride drive peak fitness. If something has to give, drop an optional 5K before either.`,
+  `<strong class="gate">Gate 0 · 5K time trials · Thu 31 Dec, Thu 28 Jan, Fri 5 Mar.</strong> They set the index and nothing else. A trial that went wrong is repeated within seven days in place of Tuesday's run, or not entered.<br><br>` +
 
-  14: `<strong style="color:#ef4444">Peak volume — the biggest training week of the plan.</strong> The tri sessions repeat last week's exactly — same tempo bike, same tempo run, same long ride. The repetition is intentional; the body consolidates through repeated exposure. Execution, not novelty.<br><br><strong>Fatigue management is a skill now.</strong> Resting heart rate creeping up, restless sleep, a dip in motivation — these matter more this week than any other. Trending toward overreach? Friel's rule applies: the least training that still gets you there is the right amount. Swap an optional 5K for a walk with Mac and shorten Wednesday's. The 5K calories are trivial; pushing through isn't.<br><br><strong>Eat enough.</strong> Rugby, tempo work, long sessions and Mac's walks add up. Under-eating now impairs recovery and immunity right as finals approach. Carbs on big days, protein every meal.<br><br><strong class="str">💪 Keep the hamstring work and the neck work.</strong> Peak phase plus fixtures plus fatigue is when hamstrings go and heads get hit. The Friday and Thursday segments are the cheapest insurance you'll buy all season.`,
+  `<strong class="gate">Gate 1 · 10 Mile · Sun 4 Apr.</strong> Cherry Blossom if the lottery says yes. If not, any certified 10 mile, 15K or half marathon between 20 March and 11 April, or a solo trial on a measured flat course. Read the table with the heat-adjusted time; a solo trial also gets {g1.soloAllowance}.` +
+  `<table><tr><th>10 MILE</th><th>SET GRANDMA'S TO</th></tr>` +
+  `<tr><td>{g1.bq} or faster, in a race</td><td><strong>Goal pace</strong>, provisional until Gate 2.</td></tr>` +
+  `<tr><td>to {g1.promote}</td><td><strong>Pace rule</strong>. Gate 2 can still promote you to goal pace.</td></tr>` +
+  `<tr><td>to {g1.race}</td><td><strong>Pace rule</strong>. A finish inside {stdTime} is a qualifier and Erie stays possible: buy the Erie entry this week.</td></tr>` +
+  `<tr><td>slower</td><td><strong>Pace rule</strong>. An honest first marathon. Expect CIM to be the qualifying attempt.</td></tr></table>` +
+  `Gate 1 sets how you run Grandma's. It does not choose the route; that waits for the June result. A half marathon reads against {conv|g1.bq|Half marathon}, {conv|g1.promote|Half marathon} and {conv|g1.race|Half marathon}. A solo trial never sets goal pace on its own.<br>` +
+  `Why {g1.bq} and not {eq.10 mile.goal}, the straight equivalent of the goal: a 10-mile time predicts a marathon only for someone with the mileage behind it. On about 45 miles a week, expect a first marathon 3–5% slower than the equivalent.<br>` +
+  `No valid 10 mile on 4 April (ill, injured, cancelled): run it solo on Sun 25 April in place of that day's long run. Failing that the 5 March 5K stands and Grandma's is run by the pace rule.<br><br>` +
 
-  15: `<strong style="color:#ef4444">The summit.</strong> Two hours on the bike, the longest tempo run in the plan, the swim rest intervals at their shortest. The hardest single week.<br><br><strong class="bike">🚴 Saturday is enormous.</strong> Long ride first thing, free afternoon after. Real breakfast, carbs on the bike, water like it's still August. Hollow after the ride? Eat before anything else.<br><br><strong>Don't add anything.</strong> Friel's rule is that the plan is the minimum that works and anything beyond it is overtraining. Finals are close and this is the week the plan and the PhD collide hardest. The hierarchy holds: Saturday's ride, Friday's run, Monday's tempo. Rugby's fixed. Everything else bends.<br><br>Everything you've built over fifteen weeks — aerobic base, threshold capacity, the strength that kept your hamstrings intact through a rugby season, the swim feel that came back — is in the bank. Attia's centenarian decathlon is the point of all of it: this week is a deposit against the version of you at eighty. Week 16 cashes the cheque.`,
+  `<strong class="gate">Gate 2 · two marathon-pace runs · Sat 15 May (2 × 6 miles) and Sat 5 Jun (9 miles).</strong><br>` +
+  `<em>If you are on goal pace, or within reach of promotion:</em> run both at {goal.mp}. Outdoors at the heat card's pace when the heat number is {g2.outdoorMax} or less; above that, on a treadmill at the true pace. A run passes when the last two miles are no more than {g2.fade} a mile slower than the first two and you finish able to run two more. Both pass: Grandma's = goal pace. One fails or is not run: Grandma's = pace rule.<br>` +
+  `<em>If you are on the pace rule:</em> run them at the pace on the page. Both done and controlled: race day uses the plus-2% target. Could not hold it: put the pace you did hold into the calculator as "Marathon pace held" and tap Use.<br>` +
+  `In Houston from mid-May these runs catch a target that is clearly wrong. They cannot prove a right one. The 20-miler on 30 May is run by effort and is not evidence.<br>` +
+  `To race Grandma's for a time at all you need, between 26 April and 5 June, five weeks of 40 miles or more and two runs of 16 or more. Short of that: Grandma's = steady, and the route is CIM.<br><br>` +
 
-  16: `<strong style="color:#a78bfa">TAPER WEEK — supercompensation. Strength is off.</strong> Volume drops dramatically and intensity stays — that's how a taper is built; Fitzgerald notes the 80/20 ratio deliberately tips toward hard work in a taper because easy volume is what gets cut. You're getting fitter by doing less.<br><br><strong>Monday is the third time trial.</strong> Same loop, same conditions, rested legs. Compare to weeks 2 and 9. That comparison — time and heart rate on your own course — is the honest answer to what sixteen weeks built. The watch is a footnote.<br><br><strong>And one more test, at home, barefoot:</strong> Araújo's sitting-rising test. Cross your legs, lower to the floor, stand back up. Ten points if you need no hands, knees or wobble; lose a point for each support. It's the longevity marker Monday's segment has been training all cycle. Score yourself, write it down, do it again next cycle.<br><br><strong>You may feel strange mid-week.</strong> Restless, heavy-legged, irritable — the taper. By Thursday or Friday, a bounce.<br><br>Finals week. The anchors — Sunday tennis, the sacred climb, the bayou hours — are how you get through it. When it's done: a genuine week off, then we decide the next block from the data — half-Ironman, a strength year, another cycle.`,
+  `<strong class="gate">Gate 3 · Grandma's result · Sat 19 Jun.</strong> Enter it in the calculator as a marathon, with the start weather, and tap Use. Any finish inside {stdTime} is a qualifier: submit it in registration week whatever happens next.` +
+  `<table><tr><th>RESULT</th><th>SET THE ROUTE TO</th></tr>` +
+  `<tr><td>{goalTime} or faster</td><td><strong>Done.</strong> The cut-off is only known after registration closes; if the B.A.A. says no, switch to CIM.</td></tr>` +
+  `<tr><td>to {safeTime}</td><td>Inside last year's cut-off, not by much. Your call: <strong>Done</strong>, or carry on as in the next row.</td></tr>` +
+  `<tr><td>to {g3.erie} with the heat taken off</td><td><strong>Erie</strong>, if all five hold: you have an Erie entry; by Tue 29 June you have run 4 easy miles with no limp and no pain above 2 out of 10; you finish the week of 5 July at 27 miles or more; the wedding takes no more than three days out of August; Boston 2028 registration is not known to close before 12 September. Otherwise <strong>CIM</strong>. Erie is optional even then.</td></tr>` +
+  `<tr><td>slower, steady, or did not finish</td><td><strong>CIM.</strong> One exception: if you stopped before mile 16 with no injury, having passed Gate 2 at goal pace, Erie is open on the same five conditions.</td></tr></table>` +
+  `Erie is a second bite for someone who has just missed. If Grandma's was not within about two and a half minutes of the goal, a September race after a Houston summer will not find the difference. December will.<br><br>` +
+
+  `<strong class="gate">Gate 4 · Sun 15 Aug · Erie route only.</strong> Four weeks out. Erie stays only if all three hold: 90% of the page's miles in at least four of the five weeks from 12 July; no injury that stopped you for three days or more; and both key runs done (Sat 7 Aug, Sun 15 Aug), one of them with its marathon-pace miles at true goal pace. Miss one: Route = Erie called off, and you join the CIM route with nothing lost.<br><br>` +
+
+  `<strong class="gate">Gate 5 · Erie result · Sun 12 Sep.</strong> {goalTime} or faster: Route = Erie, then done. Otherwise the default is to stop for the year, which is the same setting. CIM as a third marathon in 24 weeks is on only if all four hold: Erie was {g5.near} or faster with the heat taken off, or was wrecked by the day (heat number {heat.raceOff} or more, or a stop before mile 20 with no injury); by Tue 21 September you have run 4 easy miles without pain; you run the 30 miles of the week of 27 September without pain; and you want to. Then Route = Erie, then CIM. Most people match their September time in December. They do not beat it by minutes.<br><br>` +
+
+  `<strong class="gate">The B.A.A.'s answer · about two weeks after registration closes.</strong> Accepted: Route = done, and CIM becomes optional. Not accepted, or nothing to submit: carry on.<br><br>` +
+
+  `<strong class="gate">Gate 6 · half marathon · Sun 31 Oct.</strong> Second date Sun 7 November. Enter it with the weather and tap Use. CIM's target is the index plus 1%, never faster than the goal, so a half of {g6.bq} or faster means goal pace. The 9 miles at race pace on Sat 20 November confirm it. On the Erie-then-CIM route there is no half: the 2 × 6 miles on Sat 30 October is the check.<br><br>` +
+
+  `<strong>What the gates cannot decide.</strong><br>` +
+  `<em>Entries.</em> The switch only works for races you can start. Enter CIM when it opens. Erie is a capped field that has sold out early: buy it at Gate 1 if the table says so, and check its deferral terms.<br>` +
+  `<em>Boston 2028 registration.</em> {regStatus}<br>` +
+  `<em>CIM.</em> {cimStatus} It counts for Boston 2029, whose standards the B.A.A. has not published. If they change, change the goal in CONFIG.<br>` +
+  `<em>Your age.</em> The standard used here, {stdTime}, is for men aged 18–34 on the day of the Boston you enter.`;
+
+const PACES_HTML =
+  `<strong>Where the numbers come from.</strong> Marathon pace is the marathon time divided by 26.2 miles. Easy, aerobic, half-marathon, 10K and 5K paces are read from the B.A.A. pace chart, between the two columns either side of that marathon time. HM–10K is midway between the two. The fitness column follows your index and stops at the goal column: once fitness passes the goal, the goal sets the pace.<br><br>` +
+  `"5K reps" is the chart's interval pace, about ten seconds a mile quicker than you can race a 5K. That is intended: it is only used for reps of 200 to 400 metres.<br><br>` +
+  `<strong>Goal paces in February?</strong> You asked for them. My setting is fitness paces for everything, and the two switches above are there if you disagree. At your starting index the goal's easy pace is about your tempo effort and its half-marathon pace is faster than you can race a 5K. Every easy run would be a workout and the workouts could not be finished, in the months your mileage triples. Fitness paces close on the goal paces as the index improves, and they arrive without a jump.`;
+
+const HEAT_HTML =
+  `<strong>Your heat number is air temperature + dew point, both in °C, at the start of the run.</strong> For a run longer than 90 minutes add {heat.longRunAdd}. The calculator turns it into one pace.<br><br>` +
+  `<strong>When.</strong> From May to September anything longer than an hour starts in the dark, early enough to finish within about an hour of sunrise; two hours for a long run. The sun costs more than the thermometer. Evening runs wait for sunset and stay easy.<br><br>` +
+  `<strong>The first fortnight.</strong> When the heat arrives in spring, and for the first week back after a week somewhere cool, everything feels wrong. That is acclimatisation, not lost fitness. Run by effort and judge nothing for ten to fourteen days.<br><br>` +
+  `<strong>Pace.</strong> Easy runs: ignore pace; full sentences. Workouts: the calculator's pace is the least to give away. For anything continuous over half an hour, give more if the effort says so.<br><br>` +
+  `<strong>Marathon-pace miles.</strong> At {heat.mpFirst} or more they go first in a long run, after a 2-mile warm-up, with the easy miles after. Never at the end of a long run in the sun. At {heat.mpIndoors} or more, blocks of 6 miles or longer go on a treadmill, and long runs stop at 2 h 30 min. At {heat.allIndoors} or more every workout goes indoors or to another day.<br><br>` +
+  `<strong>Drinking.</strong> The old rule still holds: about 500 ml extra per outdoor hour above 28°C. Better: weigh yourself without clothes before and after a one-hour run, once in May and once in July. Each kilogram lost is a litre an hour. On anything over an hour drink about two-thirds of that as you go, with sodium in it. Run loops past a cooler or your own door rather than carrying it all.<br><br>` +
+  `<strong>Back off</strong> and turn the session into an easy run home if: by the second rep the adjusted pace needs the next gear up; twenty minutes into a steady effort your heart rate is still climbing and is ten beats above what that session normally shows; or you have stopped wanting to drink. <strong>A session cut short for heat counts as done. No gate is lost by obeying this card.</strong><br><br>` +
+  `<strong class="warn">Stop now</strong>, walk to shade, pour water over yourself and get into air-conditioning if you get goosebumps or chills in the heat, dizziness, a headache, nausea, a clumsy or weaving stride, or you stop sweating. Confusion, or not being able to walk straight, is an emergency: cool down with cold water or ice first and get help.<br><br>` +
+  `<strong>Treadmill.</strong> 1% grade, a fan pointed at you, a towel and two bottles in reach. Check the belt once: at marathon pace, time 50 turns of the belt; belt length × 50 ÷ seconds is the true speed.<br><br>` +
+  `The percentages are Mark Hadley's temperature-plus-dew-point rule of thumb, converted to Celsius and joined up into one line. It is good to about one percent either way.`;
+
+const RULES_HTML =
+  `<strong>Nothing missed is ever made up.</strong> You lose fitness slowly and get injured quickly.<br><br>` +
+  `<strong>Pain.</strong><br>` +
+  `<em>Carry on:</em> general soreness or stiffness, both legs, that eases in the first ten minutes and is gone next morning.<br>` +
+  `<em>Back off:</em> a spot you can put one finger on, 3 out of 10 or less, that does not change how you run and is no worse afterwards or next morning. Easy running only, on the flat, two-thirds of the day's distance; no strides, workouts or long run until you have had two pain-free days in a row. Skip leg strength; keep the swim.<br>` +
+  `<em>Stop:</em> pain that changes your stride, builds as you run, is there at night or at rest, hurts when you press on a bone (shin, foot, heel), sits deep in the groin or hip, or comes with swelling. Walk home. No running for three days: swim, or ride the bike easy, for the time the run would have taken. That is the only job the bike still has. Day four: walk briskly for 30 minutes, then hop ten times on that leg. Clean, come back under the rules below. Not clean, or it was bone or groin pain: see a sports physio or doctor before you run again. Never take painkillers to get through a run.<br><br>` +
+  `<strong>Illness.</strong> Head cold, no fever: easy runs at half distance, no workouts, until clearly on the mend. Fever, chest, aches or stomach: no running. Restart a day after the fever has gone, with as many easy days as you were ill (up to seven) before the next workout. Never run a trial or a gate race ill.<br><br>` +
+  `<strong>Flat.</strong> One bad workout is normal: finish what you can at the right effort. Two in a row, or three mornings with resting heart rate 7 or more above normal, or under six hours' sleep two nights running: the next workout becomes an easy run of half the distance, and next week is a cutback (70% of the miles, one workout). By May you are burning 600–800 kcal a day more than you do now. Eat it. This is not the year to lose weight: under-fuelled runners in a mileage ramp are the ones who get stress fractures.<br><br>` +
+  `<strong>Coming back.</strong> Count days in a row with no running.<br>` +
+  `<em>1–2 days:</em> carry on with today's session. A missed workout is gone. A missed long run moves to the next day only if an easy day still separates it from the next workout.<br>` +
+  `<em>3–6 days:</em> three easy days at two-thirds distance, then rejoin the plan where the calendar is, skipping the first workout. First long run back: no longer than your last one.<br>` +
+  `<em>7–13 days:</em> first week back at half your last full week, all easy; second week at three-quarters with strides and a long run 2 miles shorter than your last; then rejoin the calendar. No trial or race effort in those two weeks.<br>` +
+  `<em>14 days or more, or the same injury twice:</em> see a physio, and the race plan changes: Grandma's = steady if it is less than ten weeks away, and the route is CIM.<br><br>` +
+  `<strong>Long runs.</strong> Never run more than 2 miles further than your longest run of the last four weeks. If the page asks for more, run longest + 2 and build from there. Any long run stops at 3 hours on your feet. A leg-strength session that is missed is dropped, never moved to the day before a workout or a long run.<br><br>` +
+  `<strong>Sunday check.</strong> Next week's higher mileage is earned only if this week was at least 90% done with nothing worse than Carry on. Otherwise repeat this week's total inside next week's layout, cutting easy miles first.<br><br>` +
+  `<strong>What it does to the races.</strong> To start Grandma's at all: one run of 16 or more since 8 May and ten pain-free days before the race. Otherwise do not start: a marathon on an injury costs the summer and the autumn. Ask the race and your charity about deferring. On the Erie route, any gap of seven days or more after 12 July means Erie is off. A gap of 14 days or more after 13 September means CIM is run by the pace rule with 3% added, whatever the half says.<br><br>` +
+  `<strong>When the week will not fit,</strong> keep things in this order: the long run; the number of running days, even if each is shorter; Tuesday's workout; Friday's tempo; the two leg-strength sessions; Core and Push; the swim. Climbing stays, as long as it stays chill.<br><br>` +
+  `<strong class="phase-c">The wedding.</strong> Put the date in The Switch as soon as you know it.<br>` +
+  `<em>On the CIM route</em> it costs nothing: that week becomes the cutback week of its month (four easy runs, about 60% of the miles, no long run on the wedding weekend) and the planned cutback becomes a normal week.<br>` +
+  `<em>On the Erie route</em> it depends on the days away. Up to three days: the week is run at 70% with no Tuesday or Friday workout, and its long session moves to the last free day before you travel. Four to seven days: half the miles, all easy; if that falls between 2 and 29 August, Erie is off. Eight days or more anywhere after 12 July, or the weekend of 11–12 September: Erie is off. Set the route to CIM.<br>` +
+  `Whichever route: nothing faster than easy for 48 hours after the reception, and no long run the morning after.<br><br>` +
+  `<strong class="phase-c">Rugby, tennis and Mac.</strong> They are not on this page because the brief for it did not list them. If they are still in your week, this is what they cost.<br>` +
+  `<em>Rugby.</em> A rugby session is a hard day. In a week you train: Thursday's run becomes 3 easy miles earlier in the day or nothing; leg strength that day is skipped; Friday is 4 easy with no strides whatever the page says, and a Friday tempo is dropped, not moved. A fixture replaces that day's run. No contact from 5 April to Grandma's, in the four weeks before any marathon or the three weeks after one. Straight answer: weekly contact rugby is compatible with finishing a marathon. It is not compatible with chasing {goalTime}.<br>` +
+  `<em>Tennis.</em> Run the long run first, or move it to Saturday and run Saturday's easy miles on Sunday. After 16 miles or more it is a hit, not a match.<br>` +
+  `<em>Mac.</em> Keep every walk. On long-run days make it a stroll. If your legs are heavier than the plan explains, count the hours a week you spend on your feet with him.`;
+
+const RACEDAY_HTML =
+  `<strong>Fuel.</strong> On every run of 90 minutes or more, carry carbohydrate and take it: 30 g an hour in February, 60 g an hour by April, 60–75 g an hour in the marathon-pace long runs from late April. First gel at 25 minutes, then every 20–25. Use exactly what you will race on; check what Grandma's serves when the 2027 guide is out, and train on that or carry your own. Race day: 60–75 g an hour is eight to ten standard gels. Practise drinking from a cup at pace: pinch it into a spout.<br>` +
+  `Breakfast: 100–150 g of carbohydrate three hours before the start, rehearsed before the long runs of May. The two days before: 8–10 g of carbohydrate per kg of body weight a day, low fibre, and a normal-sized dinner the night before. Caffeine only at a dose you have used in training.<br><br>` +
+  `<strong>Shoes.</strong> You will run about 930 miles before the start line: three pairs of trainers, two in rotation from February, each retired at 350–400 miles. Race shoes chosen by the 10 Mile on 4 April and worn for the marathon-pace runs of May and June, about 50 miles before race day. Nothing new on race day: shoes, socks, shorts, top, gels. Anything that rubs at 16 miles bleeds at 26. Find it in May.<br><br>` +
+  `<strong>Pace by the markers.</strong> Your watch will measure the course long, so its average pace flatters you by a few seconds a mile: enough to turn a qualifier into a near miss. Race on elapsed time at the mile markers. The race-day session prints your splits; write them on your arm. Auto-lap off; lap by hand at each marker. From late April run every marathon-pace block on a measured route with the pace screen covered, checking only at each mile.<br><br>` +
+  `<strong>Dress rehearsal: Sat 5 June.</strong> Race shoes, race kit, race breakfast, race gels at race intervals, drinking from cups. Write down what went wrong and fix it that week.<br><br>` +
+  `<strong>The day before.</strong> The shakeout first thing. Collect your number once, then stay off your feet. Eat through the day; last proper meal early in the evening. Lay out kit, pin the number, count the gels, check the forecast, set your target.<br><br>` +
+  `<strong>Race morning.</strong> Up three and a half hours before the start; breakfast at three hours; half a litre of fluid, stopping 45 minutes before; a gel ten minutes before. Qualifying times are chip times, so there is no need to fight for the front row. Run the shortest line through every bend.<br><br>` +
+  `<strong>Grandma's: getting there.</strong> From memory, to check against the 2027 participant guide. Book now: rooms in Duluth for race weekend go many months ahead and usually carry a minimum stay; ask your charity whether your place comes with one, and what you must raise by when. There is no nonstop from Houston: fly to Minneapolis and drive about two and a half hours, or connect to Duluth. The race is point to point: buses take you from Duluth to the start near Two Harbors well before the start, and you wait outside. After a Houston spring, a cool morning with wind off the lake feels cold: an old sweatshirt, gloves and a bin bag, all left at the start. The course runs south-west along the shore, gently rolling to halfway, flatter after, with one real rise at about mile 22.<br><br>` +
+  `<strong>You have trained in heat.</strong> In Duluth's air your race pace will feel absurdly easy for ten miles. That feeling is the trap, not a gift. Hold the plan to mile 20.`;
+
+const CHANGES_HTML =
+  `<strong>The backbone is the B.A.A. Level Four plan: its twenty weeks, its phases and its sessions.</strong> These are the places it was changed, and why.<br><br>` +
+  `<strong>1. Six lead-in weeks before it.</strong> The B.A.A. plan starts at 36–45 miles a week with an 11–13 mile long run. You start at 16 and 4. The lead-in uses B.A.A. week 1's shape at about half to four-fifths of its volume, with no workouts.<br>` +
+  `<strong>2. Volume scaled down.</strong> Below the B.A.A.'s lowest figure in most weeks, inside its range in five (weeks 8, 13, 14, 16 and 17), and peaking at 53.5 miles where it peaks at 51–60. Easy runs sit at or under the bottom of each range.<br>` +
+  `<strong>3. Two workouts a week, never three.</strong> The B.A.A. has three in most weeks. In weeks with a Saturday marathon-pace run: Tuesday and Saturday. In weeks with a Sunday simulation: Friday and Sunday, and Tuesday becomes easy with strides. In the other weeks: Tuesday and Friday, and Sunday's long run is plain easy; the fartlek blocks inside the long runs of weeks 3, 8 and 12 are gone.<br>` +
+  `<strong>4. Cutback weeks added.</strong> Weeks 5, 12 and 15, plus lead-in week 5. The B.A.A. has none; it is written for a settled runner.<br>` +
+  `<strong>5. Hill reps run flat.</strong> Eight Tuesdays are uphill at 10K pace and downhill at marathon pace, for Boston. On the flat at the same paces they are lighter sessions, and that is on purpose this spring. The autumn block puts them back on a real incline for CIM. Simulations are run flat too.<br>` +
+  `<strong>6. Rest day fixed on Monday,</strong> with the swim. B.A.A. week 1 rests on Thursday.<br>` +
+  `<strong>7. The long run grows a mile at a time.</strong> So the marathon-pace long runs of weeks 4, 6 and 7 are shorter than the B.A.A.'s, week 16's long run is 18.5 easy for its 18–21 aerobic, and no new longest run is more than 10% longer than the last from week 2 on.<br>` +
+  `<strong>8. Time trials and the checkpoint.</strong> A 5K trial replaces week 5's 5 × 1 mile at half-marathon pace. Week 9 becomes the Cherry Blossom weekend, and week 10 loses its Tuesday intervals and most of its marathon pace because it follows a race.<br>` +
+  `<strong>9. A Saturday race.</strong> The B.A.A. plan ends on a Monday. With weekends kept, everything in the last three weeks sits two days closer to race day. So week 18's reps move to Wednesday at two sets, its marathon-pace run is 9 miles at 14 days out for 12–13 at 16 days, week 19's half-marathon-pace set is 2 × 2 miles for 2 × 3, and race week keeps one session, the final rehearsal at four days out.<br>` +
+  `<strong>10. Aerobic running trimmed early.</strong> B.A.A. week 2 runs four of its six days at aerobic pace; here two. Thursday's aerobic run in the Saturday-long-run weeks waits until week 13.<br>` +
+  `<strong>11. Strides added</strong> on one or two easy days a week, inside the distance.<br><br>` +
+  `<strong>How the B.A.A. text was read.</strong><br>` +
+  `Daily totals are warm-up + faster running + warm-down; timed recoveries are not counted, as in the B.A.A.'s own sums. "Rest" is standing or walking; "jog" is a jog.<br>` +
+  `Week 10 Saturday is read as three reps of 3 miles at marathon pace with half a mile easy between, then easy miles once. The literal reading runs past 19 miles against a stated 15–18.<br>` +
+  `Week 4 Tuesday is listed as 10 miles; its parts make about 8, and the same session in week 19 is listed as 8. Week 4 Saturday is listed as 15; its parts make 12–14. Week 19 Friday is listed as 10; its parts make 12.<br>` +
+  `"HM" and "HMP" are one pace. "HM–10K pace" is read as midway between the two.<br>` +
+  `"Cutdown at MP" in week 16 is read as centred on marathon pace: two miles each at ten and five seconds slower, at pace, and five faster. Week 13's "start a little slower and finish faster" is given the same kind of numbers.<br>` +
+  `Week 8 is labelled a "half marathon phase"; it is treated as part of the six-week building phase.<br>` +
+  `The pace chart prints the same 10K pace for the two slowest goal times; the row's steps show the first should be thirty seconds quicker. Its marathon-pace row runs one to four seconds a mile slower than each goal time needs, so marathon pace is computed from the time itself. The glossary says aerobic runs are 30–45 seconds a mile faster than easy; the chart's own gap is 25–45.`;
+
+// ── WEEK-SPECIFIC COACHING NOTES ── (placeholder until the notes are written)
+const NOTES = {};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════
+// STATE AND CALENDAR — the switch values pick a route; every route fills all 50 weeks.
+// ══════════════════════════════════════════════════════════════════════════════════════════
+const OPTIONS = {
+  lottery: ["pending", "in", "out"],
+  grandmas: ["race", "bq", "steady"],
+  route: ["pending", "done", "erie", "erieExit", "erieDone", "erieCim", "cim"],
+  easy: ["fitness", "goal"],
+  quality: ["fitness", "goal"],
 };
+const SWITCH_KEYS = ["lottery", "grandmas", "route"];
+function validMarathon(t) {
+  if (!/^\d:\d{2}:\d{2}$/.test(String(t).trim())) return false;
+  const s = sec(String(t).trim());
+  return s >= 2 * 3600 && s <= 6 * 3600;
+}
+function defaultState() {
+  return {
+    goalMarathon: CONFIG.goalMarathon, fitnessMarathon: CONFIG.fitnessMarathon,
+    paceSource: { easy: CONFIG.paceSource.easy, quality: CONFIG.paceSource.quality },
+    lottery: CONFIG.lottery, grandmas: CONFIG.grandmas, route: CONFIG.route, weddingDate: CONFIG.weddingDate || "",
+  };
+}
+// Settings saved on a device are a list of overrides on top of the file's defaults.
+function applyOverrides(over) {
+  const st = defaultState();
+  if (!over || typeof over !== "object") return st;
+  for (const k of SWITCH_KEYS) if (OPTIONS[k].includes(over[k])) st[k] = over[k];
+  if (validMarathon(over.fitnessMarathon)) st.fitnessMarathon = String(over.fitnessMarathon).trim();
+  if (OPTIONS.easy.includes(over.easy)) st.paceSource.easy = over.easy;
+  if (OPTIONS.quality.includes(over.quality)) st.paceSource.quality = over.quality;
+  if (typeof over.weddingDate === "string" && (over.weddingDate === "" || weekIndexOfIso(over.weddingDate) != null)) st.weddingDate = over.weddingDate;
+  return st;
+}
+
+// ── Routes ──
+// What fills the 24 weeks after Grandma's for each route value.
+function routeOf(st) {
+  switch (st.route) {
+    case "done":     return { summer: "maintain", autumn: "maintain",      erie: false, cim: false, provSummer: false, provAutumn: false };
+    case "cim":      return { summer: "base",     autumn: "cim",           erie: false, cim: true,  provSummer: false, provAutumn: false };
+    case "erie":     return { summer: "erie",     autumn: "afterErieStop", erie: true,  cim: false, provSummer: false, provAutumn: true };
+    case "erieDone": return { summer: "erie",     autumn: "afterErieStop", erie: true,  cim: false, provSummer: false, provAutumn: false };
+    case "erieCim":  return { summer: "erie",     autumn: "afterErieCim",  erie: true,  cim: true,  provSummer: false, provAutumn: false };
+    case "erieExit": return { summer: "erieExit", autumn: "cim",           erie: false, cim: true,  provSummer: false, provAutumn: false };
+    default:         return { summer: "base",     autumn: "cim",           erie: false, cim: true,  provSummer: true,  provAutumn: true };
+  }
+}
+
+// ── Week assembly ──
+// A week spec lists the runs for Tuesday to Sunday. The assembler adds what is the same every week:
+// Monday's rest, swim and strength; strength on its days; the two climbs.
+const DAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+const SHAPES = {
+  A: { mon: "core", tue: "posterior", thu: "legs", fri: "push" },   // Saturday marathon-pace long run, and weeks with no workout
+  B: { mon: "core", tue: "posterior", thu: "push", fri: "legs" },   // Friday tempo, Sunday long run
+};
+const asList = x => (x == null ? [] : Array.isArray(x) ? x : [x]);
+function assemble(spec) {
+  const map = spec.strMap || SHAPES[spec.shape || "A"];
+  const phaseOf = seg => (!spec.str ? null : typeof spec.str === "string" ? spec.str : spec.str[seg] || null);
+  const climbs = Object.assign({ wed: null, sun: null }, spec.climb || {});
+  const days = DAY_KEYS.map(k => {
+    let s;
+    if (k === "mon") s = spec.mon ? asList(spec.mon).slice() : [REST_MON, spec.swim === undefined ? SWIM : spec.swim].filter(Boolean);
+    else s = asList(spec.runs && spec.runs[k]).slice();
+    if (map[k] && phaseOf(map[k])) s.push(str(map[k], phaseOf(map[k])));
+    if (k === "wed" && climbs.wed !== false) s.push(climb(CLIMB_WED, climbs.wed));
+    if (k === "sun" && climbs.sun !== false) s.push(climb(CLIMB_SUN, climbs.sun));
+    if (!s.length) s.push(rest("Rest day", "Nothing planned."));
+    return s;
+  });
+  return finish(Object.assign({}, spec, { days }));
+}
+// Totals are always recomputed from the sessions.
+function finish(w) {
+  const runs = w.days.flat().filter(s => typeof s.mi === "number" && !s.opt);
+  const miles = runs.reduce((a, s) => a + s.mi, 0);
+  const raceMi = runs.filter(s => s.marathon).reduce((a, s) => a + s.mi, 0);
+  w.miles = Math.round(miles * 10) / 10;
+  w.trainingMiles = Math.round((miles - raceMi) * 10) / 10;
+  w.hasMarathon = raceMi > 0;
+  w.longest = runs.reduce((a, s) => Math.max(a, s.mi), 0);
+  return w;
+}
+
+// ── Races ──
+const RACES = {
+  grandmas: { short: "Grandma's", week: 25, dow: 5 },   // Sat 19 Jun 2027
+  erie:     { short: "Erie",      week: 37, dow: 6 },   // Sun 12 Sep 2027
+  cim:      { short: "CIM",       week: 49, dow: 6 },   // Sun 5 Dec 2027, date to be confirmed
+};
+function nextRace(st, idx) {
+  const r = routeOf(st);
+  const list = [RACES.grandmas].concat(r.erie ? [RACES.erie] : [], r.cim ? [RACES.cim] : []);
+  return list.find(x => x.week >= idx) || null;
+}
+
+// ── Dated entries that depend on the calendar, not on the training week ──
+function addDated(weeks, st, r) {
+  const put = (idx, dow, s, front) => { const d = weeks[idx].days[dow]; if (front) d.unshift(s); else d.push(s); };
+  if (st.lottery === "pending") put(2, 1, gate("Lottery: result due", "The Double Blossom lottery closes today, 5 January. When the result comes, set Lottery in The Switch: week 9 redraws for a race in Washington or a time trial at home."), true);
+  put(14 + 1, 0, gate("Entries", "The switch only works for races you can start.\nCIM: enter when registration opens. It is your qualifying attempt on every likely route.\nErie: it is a capped field that has sold out early. Buy an entry this week only if Sunday's 10 Mile was {g1.race} or faster, and check its transfer and deferral terms. Otherwise leave it."), false);
+  if (r.summer !== "erie" && r.summer !== "erieExit" && st.route === "pending") {
+    put(37, 6, gate("Erie Marathon (not on this route)", "Erie is today. It is on your calendar only if Gate 3 put you there: a raced Grandma's inside the Erie line. On this route today is a long run."), false);
+  }
+  put(38, 0, gate("Boston 2028 registration (expected this week, unconfirmed)", "If you hold a marathon time inside {stdTime} from Grandma's or Erie, submit your fastest one this week, whatever route you are on. The B.A.A. has not published the 2028 dates: check baa.org from July. Recent years have used the Monday to Friday of the week after Labor Day, which would be 13–17 September."), false);
+  put(40, 0, gate("The B.A.A.'s answer (expected about now)", "Acceptances come about two weeks after registration closes.\nAccepted: you are in Boston 2028. Set the route to done; CIM becomes optional.\nNot accepted, or nothing to submit: carry on with the route you are on."), false);
+  const wIdx = weekIndexOfIso(st.weddingDate);
+  if (wIdx != null && wIdx >= 0 && wIdx < WEEKS_TOTAL) {
+    const dow = Math.round((Date.parse(st.weddingDate + "T00:00:00Z") - dayMs(wIdx, 0)) / DAY_MS);
+    put(wIdx, Math.max(0, Math.min(6, dow)), gate("The wedding", "See When things go wrong → The wedding for what this week becomes. Nothing faster than easy for 48 hours after the reception, no long run the morning after, and nothing missed is made up."), true);
+    weeks[wIdx].wedding = true;
+  }
+}
+
+function buildCalendar(st) {
+  const r = routeOf(st);
+  const specs = [].concat(PREP_WEEKS(st), MAIN_WEEKS(st), SUMMER_WEEKS(st, r), AUTUMN_WEEKS(st, r));
+  if (specs.length !== WEEKS_TOTAL) throw new Error("calendar has " + specs.length + " weeks, expected " + WEEKS_TOTAL);
+  const tabStart = [0, 6, 26, 38, 50];
+  const weeks = specs.map((spec, idx) => {
+    const w = assemble(spec);
+    w.idx = idx;
+    w.tab = idx < 6 ? 0 : idx < 26 ? 1 : idx < 38 ? 2 : 3;
+    w.n = idx - tabStart[w.tab] + 1;
+    w.provisional = (w.tab === 2 && r.provSummer) || (w.tab === 3 && r.provAutumn);
+    return w;
+  });
+  addDated(weeks, st, r);
+  return weeks;
+}
+function tabNames(st) {
+  const r = routeOf(st);
+  return ["LEAD-IN", "GRANDMA'S", r.erie || r.summer === "erieExit" ? "ERIE" : "SUMMER", r.cim ? "CIM" : "AUTUMN"];
+}
 
 // ── RENDER ──
-let currentWeek = 1;
+// Everything above this line is plain data and arithmetic with no page access; everything below draws it.
+const STORE_KEY = "bqplan.settings";
+function loadOverrides() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { return {}; }
+}
+function saveOverrides(o) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) { /* private mode: settings last until the page closes */ }
+}
+let overrides = loadOverrides();
+let state = applyOverrides(overrides);
+let calendar = buildCalendar(state);
 
-function renderDots() {
-  const c = document.getElementById("weekDots");
-  c.innerHTML = "";
-  for (let w = 1; w <= 16; w++) {
-    const btn = document.createElement("button");
-    btn.className = "week-dot" + (w === currentWeek ? " active" : "") + (isRecovery(w)||isTaper(w) ? " recovery" : "");
-    btn.textContent = w;
-    if (w === currentWeek) btn.style.background = PHASE_COLORS[getPhase(w)];
-    btn.onclick = () => { currentWeek = w; render(); };
-    c.appendChild(btn);
-  }
+function todayParts() { const d = new Date(); return [d.getFullYear(), d.getMonth(), d.getDate()]; }
+function todayWeek() { const [y, m, d] = todayParts(); return weekIndexOf(y, m, d); }
+function todayIso() { const [y, m, d] = todayParts(); return y + "-" + two(m + 1) + "-" + two(d); }
+const clampWeek = i => Math.max(0, Math.min(WEEKS_TOTAL - 1, i));
+let current = clampWeek(todayWeek());
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const fmtMi = x => String(Math.round(x * 10) / 10);
+const ctxOf = w => ({ block: w.block === "prep" ? "prep" : "main", race: w.race || null });
+
+function setSetting(key, value) {
+  const def = defaultState();
+  const defVal = key === "easy" || key === "quality" ? def.paceSource[key] : def[key];
+  if (value === defVal) delete overrides[key]; else overrides[key] = value;
+  saveOverrides(overrides);
+  state = applyOverrides(overrides);
+  calendar = buildCalendar(state);
+  render(true);
+}
+function resetSettings() {
+  overrides = {};
+  saveOverrides(overrides);
+  state = applyOverrides(overrides);
+  calendar = buildCalendar(state);
+  render(true);
 }
 
-function render() {
-  const w = currentWeek;
-  const phase = getPhase(w);
-  const pc = PHASE_COLORS[phase];
+// ── Week navigation ──
+function renderNav(w) {
+  const names = tabNames(state);
+  const tabs = $("blockTabs");
+  tabs.innerHTML = "";
+  const firstOfTab = [0, 6, 26, 38];
+  names.forEach((name, i) => {
+    const b = document.createElement("button");
+    b.className = "block-tab" + (i === w.tab ? " active" : "");
+    b.textContent = name;
+    b.onclick = () => {
+      const t = todayWeek();
+      current = t >= firstOfTab[i] && t < (firstOfTab[i + 1] || WEEKS_TOTAL) ? t : firstOfTab[i];
+      render();
+    };
+    tabs.appendChild(b);
+  });
+  const dots = $("weekDots");
+  dots.innerHTML = "";
+  const t = todayWeek();
+  calendar.filter(x => x.tab === w.tab).forEach(x => {
+    const btn = document.createElement("button");
+    btn.className = "week-dot" + (x.idx === current ? " active" : "") + (x.light ? " recovery" : "") + (x.hasMarathon ? " race" : "") + (x.idx === t ? " today" : "");
+    btn.textContent = x.n;
+    btn.setAttribute("aria-label", x.name + ", " + weekRange(x.idx));
+    if (x.idx === current) btn.style.background = PHASE_COLORS[x.color];
+    btn.onclick = () => { current = x.idx; render(); };
+    dots.appendChild(btn);
+  });
+}
+
+function weekSummary(w) {
+  const bits = [];
+  bits.push(w.hasMarathon ? fmtMi(w.trainingMiles) + " mi + the marathon" : fmtMi(w.miles) + " mi");
+  if (!w.hasMarathon && w.longest > 0) bits.push("longest " + fmtMi(w.longest));
+  const r = nextRace(state, w.idx);
+  if (r) {
+    const weeks = r.week - w.idx;
+    bits.push(weeks === 0 ? r.short + " this week" : weeks + (weeks === 1 ? " week to " : " weeks to ") + r.short);
+  }
+  return bits.join(" · ");
+}
+
+const GRANDMAS_SHORT = { race: "the pace rule", bq: "goal pace", steady: "steady" };
+function routeSummary() {
+  const r = state.route;
+  const after = r === "done" ? "then done" : r === "cim" ? "then CIM" : r === "erie" ? "then Erie" : r === "erieExit" ? "Erie called off, then CIM"
+    : r === "erieDone" ? "then Erie, then done" : r === "erieCim" ? "then Erie, then CIM" : "then CIM (not decided)";
+  return "Grandma's by " + GRANDMAS_SHORT[state.grandmas] + " · " + after + " · index " + state.fitnessMarathon;
+}
+
+function bannersFor(w) {
+  const out = [], today = todayIso(), ctx = ctxOf(w);
+  if (w.provisional && state.route === "pending") out.push("<strong>Most likely route: Grandma's, then CIM.</strong> Not decided yet. Gate 3 decides it on Sat 19 June; set <em>Route</em> in The Switch and these weeks redraw.");
+  else if (w.provisional) out.push("<strong>After Erie: not decided yet.</strong> These weeks show the stop route until Gate 5 on Sun 12 September.");
+  if (state.lottery === "pending" && today > "2027-01-05" && w.idx <= 14) out.push("<strong>Lottery result due.</strong> Set <em>Lottery</em> in The Switch when it arrives.");
+  if (state.route === "pending" && today > "2027-06-19" && w.idx >= 26) out.push("<strong>Gate 3 is due.</strong> Enter the Grandma's result in the calculator and set <em>Route</em> in The Switch.");
+  if (state.route === "erie" && today > "2027-09-12" && w.idx >= 38) out.push("<strong>Gate 5 is due.</strong> Set <em>Route</em> in The Switch.");
+  const reg = String(CONFIG.boston2028RegistrationCloses || "").trim();
+  if (reg && reg <= ERIE_ISO && w.race === "erie") out.push("<strong>Boston 2028 registration closes before Erie.</strong> An Erie time cannot count for 2028. Set <em>Route</em> to CIM.");
+  if (!CONFIG.cimDateConfirmed && w.idx === WEEKS_TOTAL - 1 && w.hasMarathon) out.push("<strong>CIM date not yet confirmed.</strong> This week assumes Sunday 5 December 2027.");
+  if (w.wedding) out.push("<strong>Wedding week.</strong> See <em>When things go wrong → The wedding</em> for what this week becomes on your route.");
+  if (w.banner) out.push(fill(w.banner, state, ctx));
+  return out;
+}
+
+function render(keepScroll) {
+  current = clampWeek(current);
+  const w = calendar[current];
+  const pc = PHASE_COLORS[w.color];
+  const ctx = ctxOf(w);
   document.documentElement.style.setProperty("--phase-color", pc);
-  document.getElementById("header").style.borderBottomColor = pc;
-  document.getElementById("weekLabel").textContent = "Week " + w;
+  $("header").style.borderBottomColor = pc;
+  $("headerTag").textContent = "BOSTON QUALIFIER · TARGET " + state.goalMarathon;
+  $("headerSub").textContent = routeSummary();
+  $("weekLabel").textContent = weekRange(current);
+  $("phaseLabel").textContent = (w.name + " · " + w.phase + (w.tag ? " · " + w.tag : "")).toUpperCase();
+  $("weekSum").textContent = weekSummary(w);
+  $("prevBtn").disabled = current === 0;
+  $("nextBtn").disabled = current === WEEKS_TOTAL - 1;
+  renderNav(w);
 
-  let pLabel = phase.toUpperCase() + " PHASE";
-  if (isRecovery(w)) pLabel += " · RECOVERY";
-  if (isTaper(w)) pLabel = "TAPER · REDUCED VOLUME";
-  if (isTTWeek(w)) pLabel += " · 5K TT";
-  document.getElementById("phaseLabel").textContent = pLabel;
-
-  document.getElementById("prevBtn").disabled = w === 1;
-  document.getElementById("nextBtn").disabled = w === 16;
-
-  renderDots();
-
-  const days = buildWeek(w);
-  const container = document.getElementById("daysContainer");
+  const container = $("daysContainer");
   container.innerHTML = "";
-
-  days.forEach((day, di) => {
+  bannersFor(w).forEach(html => {
+    const b = document.createElement("div");
+    b.className = "banner";
+    b.innerHTML = html;
+    container.appendChild(b);
+  });
+  const today = todayIso();
+  w.days.forEach((sessions, di) => {
+    const ms = dayMs(current, di);
+    const isToday = isoDate(ms) === today;
     const card = document.createElement("div");
-    card.className = "day-card";
-
+    card.className = "day-card" + (isToday ? " today" : "");
     const hdr = document.createElement("div");
     hdr.className = "day-header";
-    const shown = day.sessions.filter(s => s.type !== "walk");
-    const tagsHtml = shown.map(s => {
+    const tagsHtml = sessions.map(s => {
       const m = TYPE_META[s.type];
-      const label = s.type === "rest" ? "Rest" : s.t.split(/[:—,]/)[0].trim();
-      return `<span class="day-tag day-tag-${s.type}${s.opt ? " opt" : ""}">${m.icon} ${label}${s.opt ? " (opt)" : ""}</span>`;
+      const label = s.type === "rest" ? "Rest" : fill(s.t, state, ctx).split(/[:—,]/)[0].trim();
+      return `<span class="day-tag day-tag-${s.type}${s.opt ? " opt" : ""}">${m.icon} ${esc(label)}${s.opt ? " (opt)" : ""}</span>`;
     }).join("");
-    hdr.innerHTML = `<div><div class="day-name">${day.day}</div><div class="day-tags">${tagsHtml}</div></div><div class="chevron" id="chev${di}">▼</div>`;
-
+    hdr.innerHTML = `<div><div class="day-name">${DAY_NAMES[di]}<span class="day-date">${shortDate(ms)}${isToday ? " · today" : ""}</span></div><div class="day-tags">${tagsHtml}</div></div><div class="chevron${isToday ? " open" : ""}">▼</div>`;
     const detail = document.createElement("div");
-    detail.className = "day-detail";
-    detail.id = "detail" + di;
-
-    day.sessions.forEach(s => {
+    detail.className = "day-detail" + (isToday ? " open" : "");
+    sessions.forEach(s => {
       const m = TYPE_META[s.type];
-      const sec = document.createElement("div");
-      sec.className = "session" + (s.opt ? " opt" : "");
-      sec.style.setProperty("--session-color", m.color);
-      sec.innerHTML = `<div class="session-title" style="color:${m.color}">${m.icon} ${s.t}</div><div class="session-detail">${linkify(s.d)}</div>`;
-      detail.appendChild(sec);
+      const el = document.createElement("div");
+      el.className = "session" + (s.opt ? " opt" : "");
+      el.style.setProperty("--session-color", m.color);
+      el.innerHTML = `<div class="session-title" style="color:${m.color}">${m.icon} ${esc(fill(s.t, state, ctx))}</div><div class="session-detail">${linkify(esc(fill(s.d, state, ctx)))}</div>`;
+      detail.appendChild(el);
     });
-
     hdr.onclick = () => {
       const open = detail.classList.toggle("open");
-      document.getElementById("chev"+di).classList.toggle("open", open);
+      hdr.querySelector(".chevron").classList.toggle("open", open);
     };
-
     card.appendChild(hdr);
     card.appendChild(detail);
     container.appendChild(card);
   });
 
-  document.getElementById("notesWeekNum").textContent = w;
-  document.getElementById("notesBody").innerHTML = NOTES[w] || "";
+  $("notesWeek").textContent = (w.name + " · " + weekRange(current)).toUpperCase();
+  const note = NOTES[w.note || w.key];
+  $("notesBody").innerHTML = fill(typeof note === "function" ? note(state, w) : note || "", state, ctx);
+
+  renderSwitch(ctx);
+  renderPaces(w, ctx);
+  renderHeat(ctx);
+  $("rulesBody").innerHTML = fill(RULES_HTML, state, ctx);
+  $("raceBody").innerHTML = fill(RACEDAY_HTML, state, ctx);
+  $("changesBody").innerHTML = fill(CHANGES_HTML, state, ctx);
 }
 
 function changeWeek(delta) {
-  currentWeek = Math.max(1, Math.min(16, currentWeek + delta));
+  current = clampWeek(current + delta);
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function goToday() {
+  current = clampWeek(todayWeek());
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// ── The Switch card ──
+const LABELS = {
+  lottery: { pending: "Pending", in: "In: racing in Washington", out: "Out: time trial at home" },
+  grandmas: { race: "Pace rule: index plus 3%", bq: "Goal pace", steady: "Steady (fallback)" },
+  route: { pending: "Not decided (shows CIM)", done: "Done: qualified at Grandma's", erie: "Erie", erieExit: "Erie called off at Gate 4, then CIM",
+    erieDone: "Erie, then done", erieCim: "Erie, then CIM", cim: "CIM" },
+  easy: { fitness: "Current fitness", goal: "Goal pace" },
+  quality: { fitness: "Current fitness", goal: "Goal pace" },
+};
+function selectRow(key, title, sub) {
+  const cur = key === "easy" || key === "quality" ? state.paceSource[key] : state[key];
+  const opts = OPTIONS[key].map(v => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(LABELS[key][v])}</option>`).join("");
+  const mark = key in overrides ? " · set on this device" : "";
+  return `<div class="set-row"><label for="set_${key}">${title}<small>${sub}${mark}</small></label><select id="set_${key}" onchange="setSetting('${key}', this.value)">${opts}</select></div>`;
+}
+function setFitness(el) {
+  const v = parseTime(el.value);
+  if (!v || !validMarathon(v)) { el.classList.add("bad"); return; }
+  setSetting("fitnessMarathon", v);
+}
+function setWedding(el) {
+  const v = el.value.trim();
+  if (v && weekIndexOfIso(v) == null) { el.classList.add("bad"); return; }
+  setSetting("weddingDate", v);
+}
+
+// The calculator: takes the heat off a result, shows what it is worth as a marathon, and reads the gate it belongs to.
+const CALC_EVENTS = ["5K", "10K", "10 mile", "Half marathon", "Marathon", "Marathon pace held"];
+function calcBenchmark() {
+  const ev = $("bm_event").value, raw = $("bm_time").value, t = parseTime(raw), out = $("bm_out");
+  const temp = parseFloat($("bm_temp").value), dew = parseFloat($("bm_dew").value), solo = $("bm_solo").checked;
+  if (!t) { out.textContent = raw.trim() ? "Type the whole time. Digits alone are fine: minutes then seconds." : ""; return; }
+  let pct = 0, heatNote = "";
+  if (!isNaN(temp) && !isNaN(dew)) {
+    const n = temp + dew, p = heatPct(n);
+    if (p == null) heatNote = "Heat number " + Math.round(n) + " is off the scale: this result cannot be read. ";
+    else if (p > 0) { pct = p; heatNote = "Heat number " + Math.round(n) + ": " + p.toFixed(1) + "% taken off. "; }
+  }
+  const adj = sec(t) / (1 + pct / 100);
+  const eq = ev === "Marathon" ? adj : ev === "Marathon pace held" ? adj * MARATHON_MI : marathonEquiv(EVENTS[ev], adj);
+  const eqTxt = hmmss(eq);
+  if (!validMarathon(eqTxt)) { out.textContent = "That does not look like a " + ev + " time yet."; return; }
+  const lines = [heatNote + (pct > 0 && ev !== "Marathon pace held" ? "Adjusted time " + hmmss(adj) + ". " : "") +
+    `Worth a marathon of <strong>${eqTxt}</strong>. <button class="set-btn" onclick="setSetting('fitnessMarathon', '${eqTxt}')">Use</button>`];
+  const g = CONFIG.gates, goal = sec(state.goalMarathon);
+  if (ev === "10 mile") {
+    const read = adj - (solo ? sec(g.g1.soloAllowance) : 0);
+    const band = read <= sec(g.g1.bq) ? (solo ? "pace rule; a solo trial cannot set goal pace, but Gate 2 can promote you" : "goal pace, provisional until Gate 2")
+      : read <= sec(g.g1.promote) ? "pace rule; Gate 2 can promote you to goal pace"
+      : read <= sec(g.g1.race) ? "pace rule; Erie stays possible, so buy the Erie entry" : "pace rule; expect CIM to be the attempt";
+    lines.push("Gate 1 reads " + hmmss(read) + ": Grandma's = " + band + ".");
+  } else if (ev === "Half marathon") {
+    const tgt = Math.max(goal, eq * (1 + CONFIG.raceMargin.second));
+    lines.push("Gate 6: CIM target " + hmmss(tgt) + (tgt <= goal + 0.5 ? ", goal pace." : ", by the pace rule."));
+  } else if (ev === "Marathon") {
+    const inside = sec(t) < sec(CONFIG.standardMarathon) ? " It is inside the standard: submit it in registration week." : "";
+    const band = adj <= goal ? "Route = done." : adj <= safeLine() ? "inside last year's cut-off, not by much. Your call: done, or carry on."
+      : adj <= sec(g.g3.erie) ? "Erie, if its conditions hold; otherwise CIM." : "CIM.";
+    lines.push("After Grandma's (Gate 3): " + band + inside);
+  }
+  out.innerHTML = lines.join("<br>");
+}
+function renderSwitch(ctx) {
+  const a = document.activeElement;
+  if (a && /^(bm_|set_fitness|set_wedding)/.test(a.id || "")) return;      // do not redraw the card under the keyboard
+  const events = CALC_EVENTS.map(k => `<option${k === "5K" ? " selected" : ""}>${k}</option>`).join("");
+  const mark = k => (k in overrides ? " · set on this device" : "");
+  $("switchBody").innerHTML =
+    `<div class="rule"><strong>Now:</strong> ${esc(routeSummary())}. Lottery ${LABELS.lottery[state.lottery].split(":")[0].toLowerCase()}.</div>` +
+    `<div class="lib-h">SET THESE AFTER EACH GATE</div>` +
+    selectRow("lottery", "Lottery", "Cherry Blossom Double Blossom") +
+    selectRow("grandmas", "Grandma's", "Gate 1, confirmed at Gate 2") +
+    selectRow("route", "Route", "After Grandma's: Gates 3, 4 and 5") +
+    `<div class="set-row"><label for="set_fitness">Fitness index<small>Marathon equivalent of your latest result${mark("fitnessMarathon")}</small></label><input id="set_fitness" inputmode="numeric" value="${esc(state.fitnessMarathon)}" onchange="setFitness(this)"></div>` +
+    `<div class="lib-h">CALCULATOR: ENTER A RESULT</div>` +
+    `<div class="set-row"><label for="bm_event">Distance</label><select id="bm_event" onchange="calcBenchmark()">${events}</select></div>` +
+    `<div class="set-row"><label for="bm_time">Time<small>or pace per mile for "Marathon pace held"</small></label><input id="bm_time" inputmode="numeric" placeholder="time" oninput="calcBenchmark()"></div>` +
+    `<div class="set-row"><label for="bm_temp">Start weather °C<small>air temperature, then dew point</small></label><span><input id="bm_temp" inputmode="decimal" placeholder="air" style="width:64px" oninput="calcBenchmark()"> <input id="bm_dew" inputmode="decimal" placeholder="dew" style="width:64px" oninput="calcBenchmark()"></span></div>` +
+    `<div class="set-row"><label for="bm_solo">Solo trial<small>not a race</small></label><input id="bm_solo" type="checkbox" style="width:auto" onchange="calcBenchmark()"></div>` +
+    `<div class="heat-out" id="bm_out"></div>` +
+    `<div class="lib-h">PACES AND DATES</div>` +
+    selectRow("easy", "Easy and aerobic runs", "From B.A.A. week 1. Lead-in weeks always use fitness") +
+    selectRow("quality", "Workouts", "MP, HMP, 10K and 5K paces from B.A.A. week 1") +
+    `<div class="set-row"><label for="set_wedding">Wedding date<small>Marks the week and shows its rule${mark("weddingDate")}</small></label><input id="set_wedding" type="date" min="2027-06-21" max="2027-12-05" value="${esc(state.weddingDate)}" style="width:150px" onchange="setWedding(this)"></div>` +
+    `<div class="set-row"><label>These settings live on this device<small>To change them everywhere, edit CONFIG at the top of index.html</small></label><button class="set-btn" onclick="resetSettings()">Reset</button></div>` +
+    `<div class="lib-h">WHERE YOU STAND</div><div class="rule">${fill(STAND_HTML, state, ctx)}</div>` +
+    `<div class="lib-h">THE GATES</div><div class="rule">${fill(GATES_HTML, state, ctx)}</div>`;
+}
+
+// ── Paces card ──
+function renderPaces(w, ctx) {
+  const fit = profileFor(sec(state.fitnessMarathon)), goal = profileFor(sec(state.goalMarathon));
+  const rows = PACE_KINDS.map(k =>
+    `<tr><td>${PACE_NAMES[k]}<br><span style="color:#64748b;font-size:10px">${PACE_EFFORT[k]}</span></td><td class="num">${mmss(fit[k])}</td><td class="num">${mmss(goal[k])}</td><td class="num used">${mmss(paceSec(k, state, ctx))}</td></tr>`).join("");
+  const why = ctx.block === "prep"
+    ? "Lead-in weeks use fitness paces for everything, and easy runs no faster than " + mmss(sec(CONFIG.leadInEasyFloor)) + " a mile."
+    : `Easy and aerobic runs on <strong>${state.paceSource.easy}</strong> paces; workouts on <strong>${state.paceSource.quality}</strong> paces.`;
+  $("pacesBody").innerHTML =
+    `<table class="pace-table"><tr><th>MIN / MILE</th><th class="num">FITNESS<br>${esc(state.fitnessMarathon)}</th><th class="num">GOAL<br>${esc(state.goalMarathon)}</th><th class="num">THIS<br>WEEK</th></tr>${rows}</table>` +
+    `<div class="card-sub">${why}</div>` +
+    `<div class="card-sub">${fill(PACES_HTML, state, ctx)}</div>`;
+}
+
+// ── Heat card ──
+function renderHeat(ctx) {
+  const a = document.activeElement;
+  if (a && (a.id === "heat_t" || a.id === "heat_d")) return;
+  const rows = CONFIG.heat.points.map(p => `<tr><td>${p[0]}</td><td>${p[1] === 0 ? "no change" : p[1] + "% slower"}</td></tr>`).join("") +
+    `<tr><td>above ${CONFIG.heat.points[CONFIG.heat.points.length - 1][0]}</td><td>no workout outdoors</td></tr>`;
+  $("heatBody").innerHTML =
+    `<div class="set-row"><label for="heat_t">Air temperature °C</label><input id="heat_t" inputmode="decimal" oninput="calcHeat()"></div>` +
+    `<div class="set-row"><label for="heat_d">Dew point °C</label><input id="heat_d" inputmode="decimal" oninput="calcHeat()"></div>` +
+    `<div class="heat-out" id="heat_out"></div>` +
+    `<div class="rule" style="margin-top:12px">${fill(HEAT_HTML, state, ctx)}</div>` +
+    `<table class="pace-table"><tr><th>HEAT NUMBER</th><th>WORKOUT PACES</th></tr>${rows}</table>` +
+    `<div class="card-sub">Straight lines between the rows.</div>`;
+}
+function calcHeat() {
+  const t = parseFloat($("heat_t").value), d = parseFloat($("heat_d").value), out = $("heat_out");
+  if (isNaN(t) || isNaN(d)) { out.textContent = ""; return; }
+  const n = t + d, p = heatPct(n), h = CONFIG.heat, ctx = ctxOf(calendar[current]);
+  if (p == null) { out.innerHTML = `Heat number <strong>${Math.round(n)}</strong>: no workout outdoors. Treadmill, or run easy and move the session.`; return; }
+  const adj = k => mmss(paceSec(k, state, ctx) * (1 + p / 100));
+  const flags = [];
+  if (n >= h.allIndoors) flags.push("Every workout goes indoors or to another day.");
+  else if (n >= h.mpIndoors) flags.push("Marathon-pace blocks of 6 miles or more go on a treadmill. Long runs stop at 2 h 30 min.");
+  else if (n >= h.mpFirst) flags.push("Marathon-pace miles go first in a long run, not last.");
+  out.innerHTML = `Heat number <strong>${Math.round(n)}</strong>: ${p === 0 ? "no adjustment" : p.toFixed(1) + "% slower"}. MP ${adj("mp")} · HMP ${adj("hmp")} · 10K ${adj("tenK")} a mile.` + (flags.length ? "<br>" + flags.join(" ") : "");
+}
+
+// ── Exercise library card (carried over from the Tri + Rugby plan) ──
+function renderLibrary() {
+  const box = $("exLibrary");
+  if (!box) return;
+  const items = Object.values(EX).slice().sort((a, b) => a.name.localeCompare(b.name));
+  const exHtml = items.map(e => `<div class="lib-item">${exLink(e.name, e)}<div class="lib-cue">${e.cue}</div></div>`).join("");
+  const termHtml = TERMS.map(([term, def, q]) => `<div class="lib-item">${q ? exLink(term, {q}) : `<span class="term">${term}</span>`}<div class="lib-cue">${def}</div></div>`).join("");
+  box.innerHTML = `<div class="lib-h">STRENGTH EXERCISES</div>${exHtml}<div class="lib-h">TERMS IN THE WORKOUTS</div>${termHtml}`;
+}
+
+// ── Start ──
+function measureHeader() { document.documentElement.style.setProperty("--header-h", $("header").offsetHeight + "px"); }
+window.addEventListener("resize", measureHeader);
 renderLibrary();
 render();
+measureHeader();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>
