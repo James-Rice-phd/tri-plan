@@ -21,14 +21,16 @@ https://james-rice-phd.github.io/tri-plan/archive/tri-plan-v1/
 
 ## Put v1 back as the live plan
 
-Run these in a clone of the repository. They replace only the live `index.html`; the marathon
-plan stays in the history and can be brought back with the last command on this page.
+Run these in a clone of the repository. They replace the live `index.html` and rename the offline cache;
+the marathon plan stays in the history and can be brought back with the last command on this page.
 
 ```bash
 git fetch origin --tags
 git checkout main
 git pull --ff-only origin main
 git checkout tri-plan-v1 -- index.html
+sed -i 's/^const CACHE = ".*";/const CACHE = "restored-tri-plan-v1";/' sw.js
+git add index.html sw.js
 git commit -m "Restore tri-plan-v1 as the live plan"
 git push origin main
 ```
@@ -54,6 +56,19 @@ sha256sum index.html
 ```
 
 The output must start with `6d1082cb85633cea`.
+
+## Why `sw.js` is touched, and what to leave alone
+
+The marathon plan added four files that v1 never had: `sw.js` (the service worker that makes the plan open
+offline), `manifest.webmanifest`, `icon-192.png` and `icon-512.png`. v1's page does not use them, but a phone
+that opened the marathon plan keeps its service worker. Leave all four in place when you restore:
+
+- The service worker fetches the newest `index.html` whenever the phone is online, so it picks up the
+  restored plan by itself.
+- Renaming `CACHE` (the `sed` line above) makes it throw away its saved copy of the marathon plan as well.
+- Deleting `sw.js` would not remove the worker from phones. It would only stop it updating.
+
+On macOS, `sed -i` needs an empty argument: `sed -i '' 's/…/…/' sw.js`.
 
 ## If the tag is missing on GitHub
 
