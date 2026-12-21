@@ -80,6 +80,8 @@ git tag -a tri-plan-v1 240d6968d43c59ce6ee1e8c084bc08a9423d3d9d -m "Tri + Rugby 
 git push origin tri-plan-v1
 ```
 
+If `git tag -l tri-plan-v1` already prints the name, the tag exists in your clone: skip the `git tag` line and run only the push.
+
 ## Go back to the marathon plan after a restore
 
 ```bash
