@@ -21,41 +21,51 @@ https://james-rice-phd.github.io/tri-plan/archive/tri-plan-v1/
 
 ## Put v1 back as the live plan
 
-Run these in a clone of the repository. They replace the live `index.html` and rename the offline cache;
-the marathon plan stays in the history and can be brought back with the last command on this page.
+Run these in a clone of the repository, in two steps. The marathon plan stays in the history and can be
+brought back with the last command on this page.
+
+**Step 1. Fetch the old page and check it is the right file.**
 
 ```bash
 git fetch origin --tags
 git checkout main
 git pull --ff-only origin main
-git checkout tri-plan-v1 -- index.html
-sed -i 's/^const CACHE = ".*";/const CACHE = "restored-tri-plan-v1";/' sw.js
-git add index.html sw.js
-git commit -m "Restore tri-plan-v1 as the live plan"
-git push origin main
+git checkout tri-plan-v1 -- index.html && sha256sum index.html
 ```
 
-GitHub Pages redeploys from `main` within a minute or two.
+The last line must print a hash that starts `6d1082cb85633cea`. If your Mac has no `sha256sum`, use
+`shasum -a 256 index.html`.
 
-If `git checkout tri-plan-v1` says the tag does not exist, use the commit instead. The result is the same:
+If it says `fatal: invalid reference: tri-plan-v1` instead, the tag is not in your clone. Use the commit,
+which gives the same file:
 
 ```bash
-git checkout 240d6968d43c59ce6ee1e8c084bc08a9423d3d9d -- index.html
+git checkout 240d6968d43c59ce6ee1e8c084bc08a9423d3d9d -- index.html && sha256sum index.html
 ```
 
 Or copy it from the archive folder, which needs neither the tag nor the history:
 
 ```bash
-cp archive/tri-plan-v1/index.html index.html
+cp archive/tri-plan-v1/index.html index.html && sha256sum index.html
 ```
+
+**Step 2. Only when the hash matches: rename the offline cache and publish.**
+
+```bash
+sed -i.bak 's/^const CACHE = ".*";/const CACHE = "restored-tri-plan-v1";/' sw.js && rm sw.js.bak \
+  && grep -q '^const CACHE = "restored-tri-plan-v1";' sw.js \
+  && git add index.html sw.js \
+  && git commit -m "Restore tri-plan-v1 as the live plan" \
+  && git push origin main
+```
+
+The commands are chained, so if the cache line was not renamed nothing is committed or pushed. The `sed`
+line works on Linux and on macOS. GitHub Pages redeploys from `main` within a minute or two.
 
 ## Check the restore worked
 
-```bash
-sha256sum index.html
-```
-
-The output must start with `6d1082cb85633cea`.
+Open https://james-rice-phd.github.io/tri-plan/ : it should show the Tri + Rugby plan. A phone that had the
+marathon plan installed shows it the next time it opens the page online.
 
 ## Why `sw.js` is touched, and what to leave alone
 
@@ -65,10 +75,8 @@ that opened the marathon plan keeps its service worker. Leave all four in place 
 
 - The service worker fetches the newest `index.html` whenever the phone is online, so it picks up the
   restored plan by itself.
-- Renaming `CACHE` (the `sed` line above) makes it throw away its saved copy of the marathon plan as well.
+- Renaming `CACHE` (the `sed` line in step 2) makes it throw away its saved copy of the marathon plan as well.
 - Deleting `sw.js` would not remove the worker from phones. It would only stop it updating.
-
-On macOS, `sed -i` needs an empty argument: `sed -i '' 's/…/…/' sw.js`.
 
 ## If the tag is missing on GitHub
 

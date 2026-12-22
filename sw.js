@@ -5,7 +5,7 @@
 //
 // Bump CACHE on every deploy that changes index.html or any file listed below. A new name makes installed
 // copies fetch everything again and drop the old cache.
-const CACHE = "bq-plan-2026-12-21-2";
+const CACHE = "bq-plan-2026-12-22-1";
 const CORE = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 const EXTRA = ["archive/tri-plan-v1/", "archive/tri-plan-v1/index.html"];   // the archived plan, so it opens offline too
 const NETWORK_WAIT_MS = 4000;
