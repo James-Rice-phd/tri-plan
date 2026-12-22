@@ -52,14 +52,16 @@ cp archive/tri-plan-v1/index.html index.html && sha256sum index.html
 **Step 2. Only when the hash matches: rename the offline cache and publish.**
 
 ```bash
-sed -i.bak 's/^const CACHE = ".*";/const CACHE = "restored-tri-plan-v1";/' sw.js && rm sw.js.bak \
+cmp index.html archive/tri-plan-v1/index.html \
+  && sed -i.bak 's/^const CACHE = ".*";/const CACHE = "restored-tri-plan-v1";/' sw.js && rm sw.js.bak \
   && grep -q '^const CACHE = "restored-tri-plan-v1";' sw.js \
   && git add index.html sw.js \
   && git commit -m "Restore tri-plan-v1 as the live plan" \
   && git push origin main
 ```
 
-The commands are chained, so if the cache line was not renamed nothing is committed or pushed. The `sed`
+The commands are chained, so if `index.html` is not the v1 file, or the cache line was not renamed, nothing is
+committed or pushed. The `sed`
 line works on Linux and on macOS. GitHub Pages redeploys from `main` within a minute or two.
 
 ## Check the restore worked
